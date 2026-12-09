@@ -54,6 +54,7 @@ export async function fetchPublishedBlogPosts() {
           title: post.title,
           databaseId: post._id,
           slug: post.slug,
+          publishedAt: post.publishedAt || null,
           categories: {
             edges: [
               {

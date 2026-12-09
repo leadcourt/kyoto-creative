@@ -14,7 +14,8 @@ export async function GET(request, context) {
   const fullPath = path.join('/');
 
   if (fullPath === 'sitemap.xml') {
-    return new Response(generateSitemapXml(), {
+    const sitemapXml = await generateSitemapXml();
+    return new Response(sitemapXml, {
       status: 200,
       headers: {
         'Content-Type': 'application/xml; charset=utf-8',
