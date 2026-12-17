@@ -7,3 +7,8 @@ reports/*.jpg
 intern/
 public/__static/
 reference/static-assets.json
+# Local reference snapshots
+reference/pages/
+
+# Generated SEO reports
+reports/*.csv
