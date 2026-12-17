@@ -1370,6 +1370,94 @@ export function localizeFlight(text, route) {
     row = replaceWebDesignProcessFlightRow(row);
     row = replaceGrowthMarketingProcessFlightRow(row);
     row = replaceBrandProcessFlightRow(row);
+    if ((route === '/service/marketing' || route === '/marketing') && (row.includes('RelatedPosts_relatedPosts__xfLkb') || row.includes('RelatedProjects_relatedProjects__opNhl'))) {
+      const prefix = row.match(/^(\d+:)/)?.[1];
+      if (!prefix) throw new Error('Related sections Flight row has an unexpected format');
+      const document = JSON.parse(row.slice(prefix.length));
+      removeFlightElements(document, 'RelatedPosts_relatedPosts__xfLkb');
+      removeFlightElements(document, 'RelatedProjects_relatedProjects__opNhl');
+      row = prefix + JSON.stringify(document) + (row.endsWith('\n') ? '\n' : '');
+    }
+    if (route === '/service/brand-strategy-positioning' || route === '/brand-strategy-positioning') {
+      const prefix = row.match(/^(\d+:)/)?.[1];
+      if (prefix && (
+        row.includes('RelatedPosts_relatedPosts__xfLkb') ||
+        row.includes('RelatedProjects_relatedProjects__opNhl') ||
+        row.includes('Testimonials_testimonials__J0bdm') ||
+        row.includes('Statistics_statistics__GKCxB')
+      )) {
+        const document = JSON.parse(row.slice(prefix.length));
+        removeFlightElements(document, 'RelatedPosts_relatedPosts__xfLkb');
+        removeFlightElements(document, 'RelatedProjects_relatedProjects__opNhl');
+        removeFlightElements(document, 'Testimonials_testimonials__J0bdm');
+        removeFlightElements(document, 'Statistics_statistics__GKCxB');
+        row = prefix + JSON.stringify(document) + (row.endsWith('\n') ? '\n' : '');
+      }
+    }
+    if (route === '/service/content-campaigns-pr' || route === '/content-campaigns-pr') {
+      const prefix = row.match(/^(\d+:)/)?.[1];
+      if (prefix && (
+        row.includes('RelatedPosts_relatedPosts__xfLkb') ||
+        row.includes('RelatedProjects_relatedProjects__opNhl') ||
+        row.includes('Testimonials_testimonials__J0bdm') ||
+        row.includes('Statistics_statistics__GKCxB')
+      )) {
+        const document = JSON.parse(row.slice(prefix.length));
+        removeFlightElements(document, 'RelatedPosts_relatedPosts__xfLkb');
+        removeFlightElements(document, 'RelatedProjects_relatedProjects__opNhl');
+        removeFlightElements(document, 'Testimonials_testimonials__J0bdm');
+        removeFlightElements(document, 'Statistics_statistics__GKCxB');
+        row = prefix + JSON.stringify(document) + (row.endsWith('\n') ? '\n' : '');
+      }
+    }
+    if (route === '/service/paid-media-performance' || route === '/paid-media-performance') {
+      const prefix = row.match(/^(\d+:)/)?.[1];
+      if (prefix && (
+        row.includes('RelatedPosts_relatedPosts__xfLkb') ||
+        row.includes('RelatedProjects_relatedProjects__opNhl') ||
+        row.includes('Testimonials_testimonials__J0bdm') ||
+        row.includes('Statistics_statistics__GKCxB')
+      )) {
+        const document = JSON.parse(row.slice(prefix.length));
+        removeFlightElements(document, 'RelatedPosts_relatedPosts__xfLkb');
+        removeFlightElements(document, 'RelatedProjects_relatedProjects__opNhl');
+        removeFlightElements(document, 'Testimonials_testimonials__J0bdm');
+        removeFlightElements(document, 'Statistics_statistics__GKCxB');
+        row = prefix + JSON.stringify(document) + (row.endsWith('\n') ? '\n' : '');
+      }
+    }
+    if (route === '/service/brand-identity-creative' || route === '/brand-identity-creative') {
+      const prefix = row.match(/^(\d+:)/)?.[1];
+      if (prefix && (
+        row.includes('RelatedPosts_relatedPosts__xfLkb') ||
+        row.includes('RelatedProjects_relatedProjects__opNhl') ||
+        row.includes('Testimonials_testimonials__J0bdm') ||
+        row.includes('Statistics_statistics__GKCxB')
+      )) {
+        const document = JSON.parse(row.slice(prefix.length));
+        removeFlightElements(document, 'RelatedPosts_relatedPosts__xfLkb');
+        removeFlightElements(document, 'RelatedProjects_relatedProjects__opNhl');
+        removeFlightElements(document, 'Testimonials_testimonials__J0bdm');
+        removeFlightElements(document, 'Statistics_statistics__GKCxB');
+        row = prefix + JSON.stringify(document) + (row.endsWith('\n') ? '\n' : '');
+      }
+    }
+    if (route === '/service/web-app' || route === '/web-app') {
+      const prefix = row.match(/^(\d+:)/)?.[1];
+      if (prefix && (
+        row.includes('RelatedPosts_relatedPosts__xfLkb') ||
+        row.includes('RelatedProjects_relatedProjects__opNhl') ||
+        row.includes('Testimonials_testimonials__J0bdm') ||
+        row.includes('Statistics_statistics__GKCxB')
+      )) {
+        const document = JSON.parse(row.slice(prefix.length));
+        removeFlightElements(document, 'RelatedPosts_relatedPosts__xfLkb');
+        removeFlightElements(document, 'RelatedProjects_relatedProjects__opNhl');
+        removeFlightElements(document, 'Testimonials_testimonials__J0bdm');
+        removeFlightElements(document, 'Statistics_statistics__GKCxB');
+        row = prefix + JSON.stringify(document) + (row.endsWith('\n') ? '\n' : '');
+      }
+    }
     if (route === '/contact') {
       row = replaceContactEmailsFlightRow(row);
       row = removeCareersEmailFlightRow(row);
@@ -1988,6 +2076,40 @@ function localizeDocument(html, route) {
   html = replaceWebDesignFaqHtml(html);
   html = replaceBrandFaqHtml(html);
   html = replaceServicePageName(html, route);
+  if (route === '/service/marketing' || route === '/marketing') {
+    html = removeSectionByClassHtml(html, 'RelatedPosts_relatedPosts__xfLkb');
+    html = removeSectionByClassHtml(html, 'RelatedProjects_relatedProjects__opNhl');
+  }
+  if (route === '/service/brand-strategy-positioning' || route === '/brand-strategy-positioning') {
+    html = removeSectionByClassHtml(html, 'RelatedPosts_relatedPosts__xfLkb');
+    html = removeSectionByClassHtml(html, 'RelatedProjects_relatedProjects__opNhl');
+    html = removeSectionByClassHtml(html, 'Testimonials_testimonials__J0bdm');
+    html = removeSectionByClassHtml(html, 'Statistics_statistics__GKCxB');
+  }
+  if (route === '/service/content-campaigns-pr' || route === '/content-campaigns-pr') {
+    html = removeSectionByClassHtml(html, 'RelatedPosts_relatedPosts__xfLkb');
+    html = removeSectionByClassHtml(html, 'RelatedProjects_relatedProjects__opNhl');
+    html = removeSectionByClassHtml(html, 'Testimonials_testimonials__J0bdm');
+    html = removeSectionByClassHtml(html, 'Statistics_statistics__GKCxB');
+  }
+  if (route === '/service/paid-media-performance' || route === '/paid-media-performance') {
+    html = removeSectionByClassHtml(html, 'RelatedPosts_relatedPosts__xfLkb');
+    html = removeSectionByClassHtml(html, 'RelatedProjects_relatedProjects__opNhl');
+    html = removeSectionByClassHtml(html, 'Testimonials_testimonials__J0bdm');
+    html = removeSectionByClassHtml(html, 'Statistics_statistics__GKCxB');
+  }
+  if (route === '/service/brand-identity-creative' || route === '/brand-identity-creative') {
+    html = removeSectionByClassHtml(html, 'RelatedPosts_relatedPosts__xfLkb');
+    html = removeSectionByClassHtml(html, 'RelatedProjects_relatedProjects__opNhl');
+    html = removeSectionByClassHtml(html, 'Testimonials_testimonials__J0bdm');
+    html = removeSectionByClassHtml(html, 'Statistics_statistics__GKCxB');
+  }
+  if (route === '/service/web-app' || route === '/web-app') {
+    html = removeSectionByClassHtml(html, 'RelatedPosts_relatedPosts__xfLkb');
+    html = removeSectionByClassHtml(html, 'RelatedProjects_relatedProjects__opNhl');
+    html = removeSectionByClassHtml(html, 'Testimonials_testimonials__J0bdm');
+    html = removeSectionByClassHtml(html, 'Statistics_statistics__GKCxB');
+  }
   if (route === '/contact') {
     html = replaceContactEmailsHtml(html);
     html = removeCareersEmailHtml(html);
@@ -2917,6 +3039,12 @@ export async function documentResponse(request, route) {
           responseFlight = responseFlight.replace('"posts":[', '"posts":[' + innerJson);
         }
       }
+      if (route === '/') {
+        const sanityPosts = await fetchPublishedBlogPosts();
+        if (sanityPosts.length > 0) {
+          responseFlight = injectLatestArticlesInRsc(responseFlight, sanityPosts.slice(0, 3));
+        }
+      }
       if (sanityPost) {
         responseFlight = renderSanityBlogPostRsc(responseFlight, sanityPost);
       }
@@ -3504,10 +3632,179 @@ export async function documentResponse(request, route) {
       html = html.replace('\\"posts\\":[', '\\"posts\\":[' + escapedForHtml);
     }
   }
+  if (route === '/') {
+    const sanityPosts = await fetchPublishedBlogPosts();
+    if (sanityPosts.length > 0) {
+      html = injectLatestArticlesInHtml(html, sanityPosts.slice(0, 3));
+    }
+  }
   if (sanityPost) {
     html = renderSanityBlogPostHtml(html, sanityPost);
   }
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', Vary: 'RSC, Next-Router-State-Tree, Next-Router-Prefetch' } });
+}
+
+function findMatchingBracketEnd(text, openIndex) {
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let i = openIndex; i < text.length; i += 1) {
+    const ch = text[i];
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+    if (ch === '\\') {
+      escaped = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = !inString;
+      continue;
+    }
+    if (inString) continue;
+    if (ch === '[') depth += 1;
+    else if (ch === ']') {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+function buildHomeArticleRscNode(post, linkRef, imageRef) {
+  const node = post.node;
+  const img = node.singlePost?.postDetails?.featuredImage || {};
+  const categories = (node.categories?.edges || [])
+    .map(e => e?.node?.name)
+    .filter(Boolean)
+    .join(', ') || 'Expertise';
+
+  return [
+    '$',
+    linkRef,
+    String(node.databaseId || node.slug),
+    {
+      href: `/blog/${node.slug}`,
+      'data-animation': 'grid-item',
+      children: [
+        '$',
+        'article',
+        null,
+        {
+          className: 'Articles_article__3ZS4Y',
+          children: [
+            [
+              '$',
+              'figure',
+              null,
+              {
+                className: 'Articles_image__Cvgsi',
+                children: [
+                  '$',
+                  imageRef,
+                  null,
+                  {
+                    image: {
+                      altText: img.altText || '',
+                      srcSet: img.srcSet || img.sourceUrl || '',
+                      sourceUrl: img.sourceUrl || '',
+                      mediaDetails: {
+                        width: img.mediaDetails?.width || 1400,
+                        height: img.mediaDetails?.height || 788,
+                      },
+                    },
+                  },
+                ],
+              },
+            ],
+            [
+              '$',
+              'div',
+              null,
+              {
+                className: 'Articles_text__HhO2L',
+                children: [
+                  ['$', 'p', null, { className: 'Articles_filterNames__mCWt8', children: categories }],
+                  ['$', 'h3', null, { className: 'Articles_title__h86PB', children: node.title || '' }],
+                ],
+              },
+            ],
+          ],
+        },
+      ],
+    },
+  ];
+}
+
+function buildHomeArticleHtml(post) {
+  const node = post.node;
+  const img = node.singlePost?.postDetails?.featuredImage || {};
+  const categories = (node.categories?.edges || [])
+    .map(e => e?.node?.name)
+    .filter(Boolean)
+    .join(', ') || 'Expertise';
+  const href = escapeHtml(`/blog/${node.slug}`);
+  const srcSet = escapeHtml(img.srcSet || img.sourceUrl || '');
+  const src = escapeHtml(img.sourceUrl || '');
+  const alt = escapeHtml(img.altText || '');
+  const width = img.mediaDetails?.width || 1400;
+  const height = img.mediaDetails?.height || 788;
+
+  return `<a data-animation="grid-item" href="${href}"><article class="Articles_article__3ZS4Y"><figure class="Articles_image__Cvgsi"><span class="Image_image__RAAdZ Image_fill__EiIzS"><img data-srcset="${srcSet}" data-src="${src}" alt="${alt}" fetchPriority="low" height="${height}" width="${width}" sizes="auto" class="lazyload"/></span></figure><div class="Articles_text__HhO2L"><p class="Articles_filterNames__mCWt8">${escapeHtml(categories)}</p><h3 class="Articles_title__h86PB">${escapeHtml(node.title || '')}</h3></div></article></a>`;
+}
+
+function injectLatestArticlesInRsc(flight, posts) {
+  const marker = '"className":"Articles_articlesList__CXW8a","children":';
+  const markerIdx = flight.indexOf(marker);
+  if (markerIdx === -1) return flight;
+
+  const arrayStart = markerIdx + marker.length;
+  const arrayEnd = findMatchingBracketEnd(flight, arrayStart);
+  if (arrayEnd === -1) return flight;
+
+  const existingSlice = flight.slice(arrayStart, arrayEnd + 1);
+  const linkMatch = existingSlice.match(/\["\$","(\$L[^"]+)"/);
+  const imgMatch = existingSlice.match(/"Articles_image__Cvgsi","children":\["\$","(\$L[^"]+)"/);
+  const linkRef = linkMatch ? linkMatch[1] : '$L13';
+  const imageRef = imgMatch ? imgMatch[1] : '$L27';
+
+  const replacement = JSON.stringify([posts.map(p => buildHomeArticleRscNode(p, linkRef, imageRef))]);
+  return flight.slice(0, arrayStart) + replacement + flight.slice(arrayEnd + 1);
+}
+
+function injectLatestArticlesInHtml(html, posts) {
+  let result = html;
+
+  const domMarker = '<div class="Articles_articlesList__CXW8a">';
+  const domStart = result.indexOf(domMarker);
+  if (domStart !== -1) {
+    const contentStart = domStart + domMarker.length;
+    const domEnd = result.indexOf('</a></div>', contentStart);
+    if (domEnd !== -1) {
+      const htmlItems = posts.map(buildHomeArticleHtml).join('');
+      result = result.slice(0, contentStart) + htmlItems + result.slice(domEnd + 4);
+    }
+  }
+
+  const flightMarker = '\\"className\\":\\"Articles_articlesList__CXW8a\\",\\"children\\":';
+  const flightMarkerIdx = result.indexOf(flightMarker);
+  if (flightMarkerIdx !== -1) {
+    const arrayStart = flightMarkerIdx + flightMarker.length;
+    const arrayEnd = findMatchingBracketEnd(result, arrayStart);
+    if (arrayEnd !== -1) {
+      const existingSlice = result.slice(arrayStart, arrayEnd + 1);
+      const linkMatch = existingSlice.match(/\[\\"\$\\",\\"(\$L[^"\\]+)\\"/);
+      const imgMatch = existingSlice.match(/\\"Articles_image__Cvgsi\\",\\"children\\":\[\\"\$\\",\\"(\$L[^"\\]+)\\"/);
+      const linkRef = linkMatch ? linkMatch[1] : '$L24';
+      const imageRef = imgMatch ? imgMatch[1] : '$L38';
+
+      const replacement = JSON.stringify([posts.map(p => buildHomeArticleRscNode(p, linkRef, imageRef))]).replace(/"/g, '\\"');
+      result = result.slice(0, arrayStart) + replacement + result.slice(arrayEnd + 1);
+    }
+  }
+
+  return result;
 }
 
 export async function assetResponse(request, host, asset) {
