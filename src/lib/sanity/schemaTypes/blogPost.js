@@ -133,6 +133,9 @@ export const blogPost = {
             },
           ],
         },
+        {
+          type: 'table',
+        },
       ],
     },
 

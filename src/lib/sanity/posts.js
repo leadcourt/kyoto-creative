@@ -116,7 +116,22 @@ export async function fetchPublishedBlogPostBySlug(slug) {
         },
         alt
       },
-      body,
+      body[] {
+        ...,
+        _type == "image" => {
+          ...,
+          asset-> {
+            _id,
+            url,
+            metadata {
+              dimensions {
+                width,
+                height
+              }
+            }
+          }
+        }
+      },
       seo
     }`;
 
@@ -131,20 +146,78 @@ export async function fetchPublishedBlogPostBySlug(slug) {
 export function blocksToHtml(blocks) {
   if (!Array.isArray(blocks) || blocks.length === 0) return '';
 
+  const escapeHtml = (str) =>
+    String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  const sanitizeHref = (href) => {
+    const trimmed = String(href ?? '').trim();
+    if (/^(https?:|mailto:|tel:|\/|#)/i.test(trimmed)) {
+      return escapeHtml(trimmed.replace(/"/g, '&quot;'));
+    }
+    return null;
+  };
+
   return blocks.map(block => {
+    if (block._type === 'table') {
+      const rows = Array.isArray(block.rows) ? block.rows : [];
+      if (rows.length === 0) return '';
+
+      const [headerRow, ...bodyRows] = rows;
+      const headerCells = Array.isArray(headerRow?.cells) ? headerRow.cells : [];
+      const theadHtml = headerCells.length
+        ? `<thead><tr>${headerCells.map(cell => `<th>${escapeHtml(cell)}</th>`).join('')}</tr></thead>`
+        : '';
+
+      const tbodyHtml = bodyRows.length
+        ? `<tbody>${bodyRows
+            .map(row => {
+              const cells = Array.isArray(row?.cells) ? row.cells : [];
+              return `<tr>${cells.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`;
+            })
+            .join('')}</tbody>`
+        : '';
+
+      return `<div class="kc-table-wrap"><table class="kc-table">${theadHtml}${tbodyHtml}</table></div>`;
+    }
+
+    if (block._type === 'image') {
+      const url = block.asset?.url;
+      if (!url) return '';
+      const alt = escapeHtml(block.alt || '');
+      const caption = block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : '';
+      const width = block.asset?.metadata?.dimensions?.width;
+      const height = block.asset?.metadata?.dimensions?.height;
+      const dims = width && height ? ` width="${width}" height="${height}"` : '';
+      return `<figure class="kc-figure"><img src="${escapeHtml(url)}" alt="${alt}"${dims} loading="lazy" style="max-width:100%;height:auto;border-radius:8px;" />${caption}</figure>`;
+    }
+
     if (block._type !== 'block') {
       return '';
     }
 
+    const markDefs = Array.isArray(block.markDefs) ? block.markDefs : [];
     const style = block.style || 'normal';
     const childrenHtml = (block.children || []).map(child => {
-      let text = child.text || '';
-      text = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let text = escapeHtml(child.text || '');
       if (Array.isArray(child.marks)) {
         if (child.marks.includes('strong')) text = `<strong>${text}</strong>`;
         if (child.marks.includes('em')) text = `<em>${text}</em>`;
         if (child.marks.includes('code')) text = `<code>${text}</code>`;
         if (child.marks.includes('underline')) text = `<u>${text}</u>`;
+        if (child.marks.includes('strike-through')) text = `<s>${text}</s>`;
+
+        for (const markKey of child.marks) {
+          const def = markDefs.find(m => m._key === markKey);
+          if (def && def._type === 'link' && def.href) {
+            const safeHref = sanitizeHref(def.href);
+            if (safeHref) {
+              text = `<a href="${safeHref}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+            }
+          }
+        }
       }
       return text;
     }).join('');
@@ -204,6 +277,19 @@ export function renderSanityBlogPostHtml(templateHtml, post) {
     /<title>[^<]+<\/title>/,
     `<title>${title} | Kyoto Creative</title>`
   );
+
+  // 2b. Responsive table styles for Portable Text tables
+  if (bodyHtml.includes('kc-table-wrap')) {
+    const tableStyles = `<style>
+.kc-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:2rem 0;border-radius:8px;border:1px solid rgba(0,0,0,0.12)}
+.kc-table{width:100%;border-collapse:collapse;min-width:480px;font-size:0.95rem;line-height:1.5;text-align:left}
+.kc-table th,.kc-table td{padding:0.75rem 1rem;border-bottom:1px solid rgba(0,0,0,0.1);vertical-align:top}
+.kc-table th{font-weight:600;background-color:rgba(0,0,0,0.04)}
+.kc-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:640px){.kc-table th,.kc-table td{padding:0.6rem 0.75rem;font-size:0.875rem}}
+</style>`;
+    rendered = rendered.replace('</head>', `${tableStyles}</head>`);
+  }
 
   // 3. Category in Hero
   rendered = rendered.replaceAll('Inspiration', category);
