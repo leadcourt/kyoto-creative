@@ -1500,6 +1500,19 @@ export function localizeFlight(text, route) {
       removeFlightElements(document, 'RelatedPosts_relatedPosts__xfLkb');
       row = prefix + JSON.stringify(document) + (row.endsWith('\n') ? '\n' : '');
     }
+    if ((route === '/work/88pilot' || route === '/work/88pilot/' || route === '/work/leadcourt' || route === '/work/leadcourt/' || route === '/work/green-square-infra' || route === '/work/green-square-infra/' || route === '/work/johnruggieri' || route === '/work/johnruggieri/' || route === '/work/hr-training-partners' || route === '/work/hr-training-partners/') && (row.includes('RelatedPosts_relatedPosts__xfLkb') || row.includes('RelatedProjects_relatedProjects__opNhl'))) {
+      const prefix = row.match(/^([0-9a-f]+:)/i)?.[1];
+      if (prefix) {
+        try {
+          const document = JSON.parse(row.slice(prefix.length));
+          removeFlightElements(document, 'RelatedPosts_relatedPosts__xfLkb');
+          if (route === '/work/hr-training-partners' || route === '/work/hr-training-partners/') {
+            removeFlightElements(document, 'RelatedProjects_relatedProjects__opNhl');
+          }
+          row = prefix + JSON.stringify(document) + (row.endsWith('\n') ? '\n' : '');
+        } catch {}
+      }
+    }
     if ((route === '/healthcare' || route === '/healthcare/') && row.includes('Statistics_statistics__op_op')) {
       const prefix = row.match(/^(\d+:)/)?.[1];
       if (!prefix) throw new Error('Our results Flight row has an unexpected format');
@@ -1535,6 +1548,35 @@ export function localizeFlight(text, route) {
     if (route === '/work/green-square-infra') row = removeGreenSquareServiceLabelDashes(row);
     if (route === '/work/johnruggieri') row = removeJohnRuggieriServiceLabelDots(row);
     if (route === '/work/seven-gate-holdings') row = removeSevenGateServiceLabelDots(row);
+    if (route === '/work/hr-training-partners' || route === '/work/hr-training-partners/') {
+      row = row.replaceAll('https://finura.co.uk/', 'https://www.hrtrainingpartners.com/');
+    }
+    if (route === '/work/green-square-infra' || route === '/work/green-square-infra/') {
+      row = row.replaceAll('"href":"#"', '"href":"https://www.greensquareinfra.com/"');
+    }
+    if (route === '/' || route === '') {
+      row = row
+        .replaceAll(
+          '\\"Beyond the aesthetics, the website is incredibly functional. The CMS gives us the flexibility and control we need to keep our content fresh and relevant, and they have significantly improved the website’s UX. We couldn\'t be happier!\\"',
+          '\\"Kyoto Creative delivered exactly what we needed. From the website design to the custom admin dashboard, they made managing webinars, registrations, and payments significantly easier. Great team, great execution, and an excellent overall experience.\\"'
+        )
+        .replaceAll('"Jenny Frame"', '"Adam Wong, CEO"')
+        .replaceAll('"Marketing Manager"', '"HR Training Partners"')
+        .replaceAll('/__assets/kota-content.b-cdn.net/app/uploads/2024/06/incentive-games-500x303.png', '/images/hr-training-partners-testimonial-logo.png')
+        .replaceAll('/__assets/kota-content.b-cdn.net/app/uploads/2024/06/incentive-games.png', '/images/hr-training-partners-testimonial-logo.png')
+        .replaceAll('https://kota-content.b-cdn.net/app/uploads/2024/06/incentive-games-500x303.png', '/images/hr-training-partners-testimonial-logo.png')
+        .replaceAll('https://kota-content.b-cdn.net/app/uploads/2024/06/incentive-games.png', '/images/hr-training-partners-testimonial-logo.png')
+        .replaceAll('/work/incentive-games/', '/work/hr-training-partners')
+        .replaceAll('"/work/incentive-games"', '"/work/hr-training-partners"')
+        .replaceAll('/work/upp/', '/work/johnruggieri')
+        .replaceAll('"/work/upp"', '"/work/johnruggieri"')
+        .replaceAll('/work/wogan-coffee/', '/work/green-square-infra')
+        .replaceAll('"/work/wogan-coffee"', '"/work/green-square-infra"')
+        .replaceAll('/work/dka/', '/work/seven-gate-holdings')
+        .replaceAll('"/work/dka"', '"/work/seven-gate-holdings"')
+        .replaceAll('/work/pison/', '/work/interactfinancial.ca')
+        .replaceAll('"/work/pison"', '"/work/interactfinancial.ca"');
+    }
     if (route === '/service/brand-strategy-positioning') row = replaceBrandStrategyCopy(row);
     if (route === '/service/content-campaigns-pr') row = replaceBrandIdentityDesignCopy(row);
     if (route === '/service/paid-media-performance') row = replaceToneOfVoiceCopy(row);
@@ -2123,6 +2165,38 @@ function localizeDocument(html, route) {
   }
   if (route === '/b2b-transformation' || route === '/b2b-transformation/') {
     html = html.replace(/<section class="RelatedPosts_relatedPosts__xfLkb">[\s\S]*?<\/section>/g, '');
+  }
+  if (route === '/work/88pilot' || route === '/work/88pilot/' || route === '/work/leadcourt' || route === '/work/leadcourt/' || route === '/work/green-square-infra' || route === '/work/green-square-infra/' || route === '/work/johnruggieri' || route === '/work/johnruggieri/') {
+    html = removeSectionByClassHtml(html, 'RelatedPosts_relatedPosts__xfLkb');
+  }
+  if (route === '/work/green-square-infra' || route === '/work/green-square-infra/') {
+    html = html.replace('<a href="#" target="_blank"', '<a href="https://www.greensquareinfra.com/" target="_blank"');
+  }
+  if (route === '/work/hr-training-partners' || route === '/work/hr-training-partners/') {
+    html = removeSectionByClassHtml(html, 'RelatedPosts_relatedPosts__xfLkb');
+    html = removeSectionByClassHtml(html, 'RelatedProjects_relatedProjects__opNhl');
+    html = html.replaceAll('https://finura.co.uk/', 'https://www.hrtrainingpartners.com/');
+  }
+  if (route === '/' || route === '') {
+    html = html
+      .replaceAll(
+        '&quot;Beyond the aesthetics, the website is incredibly functional. The CMS gives us the flexibility and control we need to keep our content fresh and relevant, and they have significantly improved the website’s UX. We couldn&#x27;t be happier!&quot;',
+        '&quot;Kyoto Creative delivered exactly what we needed. From the website design to the custom admin dashboard, they made managing webinars, registrations, and payments significantly easier. Great team, great execution, and an excellent overall experience.&quot;'
+      )
+      .replaceAll('<span class="TestimonialsPanel_name__Spm5c">Jenny Frame</span>', '<span class="TestimonialsPanel_name__Spm5c">Adam Wong, CEO</span>')
+      .replaceAll('<span class="TestimonialsPanel_name__Spm5c">Marketing Manager</span>', '<span class="TestimonialsPanel_name__Spm5c">HR Training Partners</span>')
+      .replaceAll('/__assets/kota-content.b-cdn.net/app/uploads/2024/06/incentive-games-500x303.png', '/images/hr-training-partners-testimonial-logo.png')
+      .replaceAll('/__assets/kota-content.b-cdn.net/app/uploads/2024/06/incentive-games.png', '/images/hr-training-partners-testimonial-logo.png')
+      .replaceAll('href="/work/incentive-games/"', 'href="/work/hr-training-partners"')
+      .replaceAll('href="/work/incentive-games"', 'href="/work/hr-training-partners"')
+      .replaceAll('href="/work/upp/"', 'href="/work/johnruggieri"')
+      .replaceAll('href="/work/upp"', 'href="/work/johnruggieri"')
+      .replaceAll('href="/work/wogan-coffee/"', 'href="/work/green-square-infra"')
+      .replaceAll('href="/work/wogan-coffee"', 'href="/work/green-square-infra"')
+      .replaceAll('href="/work/dka/"', 'href="/work/seven-gate-holdings"')
+      .replaceAll('href="/work/dka"', 'href="/work/seven-gate-holdings"')
+      .replaceAll('href="/work/pison/"', 'href="/work/interactfinancial.ca"')
+      .replaceAll('href="/work/pison"', 'href="/work/interactfinancial.ca"');
   }
   if (route === '/healthcare' || route === '/healthcare/') {
     html = removeSectionByClassHtml(html, 'Statistics_statistics__op_op');
