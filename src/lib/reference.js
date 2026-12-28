@@ -3149,12 +3149,15 @@ function configureDocumentMetadata(html, route) {
     }
   });
 
+  // Remove any legacy @kotacreative twitter:site tag across all routes
+  html = html.replace(/<meta\b[^>]*name=["']twitter:site["'][^>]*>/gi, '');
+
   if (seo) {
-    // Strip any existing title, description, og:title, og:description, canonical
+    // Strip any existing title, description, og:*, twitter:*, canonical
     html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/gi, '');
     html = html.replace(/<meta\b[^>]*name=["']description["'][^>]*>/gi, '');
-    html = html.replace(/<meta\b[^>]*property=["']og:title["'][^>]*>/gi, '');
-    html = html.replace(/<meta\b[^>]*property=["']og:description["'][^>]*>/gi, '');
+    html = html.replace(/<meta\b[^>]*property=["']og:(?:title|description|url|site_name|image|image:width|image:height|image:type)["'][^>]*>/gi, '');
+    html = html.replace(/<meta\b[^>]*name=["']twitter:(?:card|title|description|image)["'][^>]*>/gi, '');
     html = html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '');
 
     // Strip legacy favicon links from original markup
@@ -3166,12 +3169,23 @@ function configureDocumentMetadata(html, route) {
 
     const escapedTitle = escapeHtml(seo.title);
     const escapedDesc = escapeHtml(seo.description);
+    const defaultOgImage = 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg';
     const seoTags = [
       `<title>${escapedTitle}</title>`,
       `<meta name="description" content="${escapedDesc}">`,
       `<link rel="canonical" href="${seo.canonical}">`,
       `<meta property="og:title" content="${escapedTitle}">`,
       `<meta property="og:description" content="${escapedDesc}">`,
+      `<meta property="og:url" content="${seo.canonical}">`,
+      `<meta property="og:site_name" content="Kyoto Creative">`,
+      `<meta property="og:image" content="${defaultOgImage}">`,
+      `<meta property="og:image:width" content="1200">`,
+      `<meta property="og:image:height" content="630">`,
+      `<meta property="og:image:type" content="image/jpeg">`,
+      `<meta name="twitter:card" content="summary_large_image">`,
+      `<meta name="twitter:title" content="${escapedTitle}">`,
+      `<meta name="twitter:description" content="${escapedDesc}">`,
+      `<meta name="twitter:image" content="${defaultOgImage}">`,
     ].join('\n');
 
     if (!/<\/head>/i.test(html)) throw new Error('Cannot add site metadata: document head is missing');

@@ -175,6 +175,9 @@ export function localize(text) {
   text = text.replaceAll('Brand foundations for businesses ready to grow.', 'Four ways we help you show up and grow.');
   text = text.replaceAll('Strategic branding, brand identity design and tone of voice for businesses ready to define what makes them different and show up with confidence. Based in London, operating globally.', 'Strategic marketing and branding for businesses ready to define what makes them different — and turn that clarity into campaigns, content, and growth that actually perform.');
   text = text.replaceAll('hello@kota.co.uk', 'business@kyotocreative.com');
+  text = text.replaceAll('https://content.kota.co.uk/app/uploads/2024/03/kota-social-sharing.jpg', 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg');
+  text = text.replaceAll('kota-social-sharing.jpg', 'kyoto-social-sharing.jpg');
+  text = text.replaceAll('@kotacreative', '');
   text = text.replaceAll("https://www.linkedin.com/company/kota-creative/mycompany/", "https://in.linkedin.com/company/kyoto-creative");
   text = text.replaceAll("https://www.linkedin.com/company/kota-creative/", "https://in.linkedin.com/company/kyoto-creative");
   text = text.replaceAll("https://www.linkedin.com/company/kota-creative", "https://in.linkedin.com/company/kyoto-creative");

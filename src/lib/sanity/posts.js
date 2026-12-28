@@ -132,7 +132,22 @@ export async function fetchPublishedBlogPostBySlug(slug) {
           }
         }
       },
-      seo
+      seo {
+        metaTitle,
+        metaDescription,
+        ogImage {
+          asset-> {
+            _id,
+            url,
+            metadata {
+              dimensions {
+                width,
+                height
+              }
+            }
+          }
+        }
+      }
     }`;
 
     const post = await sanityClient.fetch(query, { slug });
@@ -272,11 +287,64 @@ export function renderSanityBlogPostHtml(templateHtml, post) {
   rendered = rendered.replaceAll('10 creative websites to inspire your next design', title);
   rendered = rendered.replaceAll('10-creative-websites-to-inspire-your-next-web-design-2025-update', slug);
 
-  // 2. Head title & meta
-  rendered = rendered.replace(
-    /<title>[^<]+<\/title>/,
-    `<title>${title} | Kyoto Creative</title>`
-  );
+  // 2. Head title & dynamic SEO / Open Graph / Twitter metadata
+  const escapeAttr = (str) =>
+    String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  const seoTitle = post.seo?.metaTitle?.trim() || `${title} | Kyoto Creative`;
+  const seoDescription =
+    post.seo?.metaDescription?.trim() ||
+    post.excerpt?.trim() ||
+    `${title} — Insights from Kyoto Creative.`;
+  const canonicalUrl = `https://www.kyotocreative.com/blog/${slug}`;
+  const ogImageUrl =
+    post.seo?.ogImage?.asset?.url ||
+    post.featuredImage?.asset?.url ||
+    'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg';
+  const ogImageWidth =
+    post.seo?.ogImage?.asset?.metadata?.dimensions?.width ||
+    post.featuredImage?.asset?.metadata?.dimensions?.width ||
+    1200;
+  const ogImageHeight =
+    post.seo?.ogImage?.asset?.metadata?.dimensions?.height ||
+    post.featuredImage?.asset?.metadata?.dimensions?.height ||
+    630;
+  const ogImageType = /\.jpe?g(\?|$)/i.test(ogImageUrl)
+    ? 'image/jpeg'
+    : /\.webp(\?|$)/i.test(ogImageUrl)
+      ? 'image/webp'
+      : 'image/png';
+
+  rendered = rendered.replace(/<title[^>]*>[\s\S]*?<\/title>/gi, '');
+  rendered = rendered.replace(/<meta\b[^>]*name=["']description["'][^>]*>/gi, '');
+  rendered = rendered.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '');
+  rendered = rendered.replace(/<meta\b[^>]*property=["']og:(?:title|description|url|site_name|type|image|image:width|image:height|image:type)["'][^>]*>/gi, '');
+  rendered = rendered.replace(/<meta\b[^>]*name=["']twitter:(?:card|site|title|description|image)["'][^>]*>/gi, '');
+
+  const postSeoTags = [
+    `<title>${escapeAttr(seoTitle)}</title>`,
+    `<meta name="description" content="${escapeAttr(seoDescription)}">`,
+    `<link rel="canonical" href="${escapeAttr(canonicalUrl)}">`,
+    `<meta property="og:type" content="article">`,
+    `<meta property="og:site_name" content="Kyoto Creative">`,
+    `<meta property="og:url" content="${escapeAttr(canonicalUrl)}">`,
+    `<meta property="og:title" content="${escapeAttr(seoTitle)}">`,
+    `<meta property="og:description" content="${escapeAttr(seoDescription)}">`,
+    `<meta property="og:image" content="${escapeAttr(ogImageUrl)}">`,
+    `<meta property="og:image:width" content="${ogImageWidth}">`,
+    `<meta property="og:image:height" content="${ogImageHeight}">`,
+    `<meta property="og:image:type" content="${ogImageType}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${escapeAttr(seoTitle)}">`,
+    `<meta name="twitter:description" content="${escapeAttr(seoDescription)}">`,
+    `<meta name="twitter:image" content="${escapeAttr(ogImageUrl)}">`,
+  ].join('\n');
+
+  rendered = rendered.replace('</head>', `${postSeoTags}\n</head>`);
 
   // 2b. Responsive table styles for Portable Text tables
   if (bodyHtml.includes('kc-table-wrap')) {
