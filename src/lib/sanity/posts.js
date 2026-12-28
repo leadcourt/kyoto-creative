@@ -8,6 +8,7 @@ export async function fetchPublishedBlogPosts() {
 
     const query = `*[_type == "blogPost" && defined(slug.current) && !(_id in path("drafts.**"))] | order(publishedAt desc) {
       _id,
+      _updatedAt,
       title,
       "slug": slug.current,
       excerpt,
@@ -95,6 +96,7 @@ export async function fetchPublishedBlogPostBySlug(slug) {
 
     const query = `*[_type == "blogPost" && slug.current == $slug && !(_id in path("drafts.**"))][0] {
       _id,
+      _updatedAt,
       title,
       "slug": slug.current,
       excerpt,
@@ -344,7 +346,99 @@ export function renderSanityBlogPostHtml(templateHtml, post) {
     `<meta name="twitter:image" content="${escapeAttr(ogImageUrl)}">`,
   ].join('\n');
 
-  rendered = rendered.replace('</head>', `${postSeoTags}\n</head>`);
+  rendered = rendered.replace(/<script\b[^>]*class=["']yoast-schema-graph["'][^>]*>[\s\S]*?<\/script>/gi, '');
+
+  const authorNode =
+    author && author !== 'Kyoto Creative'
+      ? { '@type': 'Person', name: author }
+      : { '@id': 'https://www.kyotocreative.com/#organization' };
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${canonicalUrl}#article`,
+        isPartOf: { '@id': canonicalUrl },
+        author: authorNode,
+        headline: title,
+        description: seoDescription,
+        ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+        ...(post._updatedAt || post.publishedAt ? { dateModified: post._updatedAt || post.publishedAt } : {}),
+        mainEntityOfPage: { '@id': canonicalUrl },
+        publisher: { '@id': 'https://www.kyotocreative.com/#organization' },
+        image: { '@id': `${canonicalUrl}#primaryimage` },
+        thumbnailUrl: ogImageUrl,
+        articleSection: [category],
+        inLanguage: 'en-US',
+      },
+      {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+        url: canonicalUrl,
+        name: seoTitle,
+        description: seoDescription,
+        isPartOf: { '@id': 'https://www.kyotocreative.com/#website' },
+        primaryImageOfPage: { '@id': `${canonicalUrl}#primaryimage` },
+        image: { '@id': `${canonicalUrl}#primaryimage` },
+        thumbnailUrl: ogImageUrl,
+        ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+        ...(post._updatedAt || post.publishedAt ? { dateModified: post._updatedAt || post.publishedAt } : {}),
+        breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+        inLanguage: 'en-US',
+      },
+      {
+        '@type': 'ImageObject',
+        inLanguage: 'en-US',
+        '@id': `${canonicalUrl}#primaryimage`,
+        url: ogImageUrl,
+        contentUrl: ogImageUrl,
+        width: ogImageWidth,
+        height: ogImageHeight,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kyotocreative.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.kyotocreative.com/blog' },
+          { '@type': 'ListItem', position: 3, name: title },
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://www.kyotocreative.com/#website',
+        url: 'https://www.kyotocreative.com/',
+        name: 'Kyoto Creative',
+        publisher: { '@id': 'https://www.kyotocreative.com/#organization' },
+        inLanguage: 'en-US',
+      },
+      {
+        '@type': 'Organization',
+        '@id': 'https://www.kyotocreative.com/#organization',
+        name: 'Kyoto Creative',
+        url: 'https://www.kyotocreative.com/',
+        logo: {
+          '@type': 'ImageObject',
+          '@id': 'https://www.kyotocreative.com/#/schema/logo/image/',
+          url: 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg',
+          contentUrl: 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg',
+          width: 1200,
+          height: 630,
+          caption: 'Kyoto Creative',
+        },
+        sameAs: [
+          'https://in.linkedin.com/company/kyoto-creative',
+          'https://www.facebook.com/kyotocreativeco?mibextid=wwXIfr&rdid=YxsJji4pz710I1HQ&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DwJnbkNXL%2F%3Fmibextid%3DwwXIfr#',
+          'https://www.instagram.com/kyotocreativeco?mdxt=MWhhemd6MGJiZHhxOQ%3D%3D',
+        ],
+      },
+    ],
+  };
+
+  const jsonLdScript = `<script type="application/ld+json" class="kyoto-schema-graph">${JSON.stringify(articleSchema)}</script>`;
+
+  rendered = rendered.replace('</head>', `${postSeoTags}\n${jsonLdScript}\n</head>`);
 
   // 2b. Responsive table styles for Portable Text tables
   if (bodyHtml.includes('kc-table-wrap')) {

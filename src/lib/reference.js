@@ -3076,6 +3076,11 @@ function updateYoastSchemaGraph(data, route, seo) {
     if (types.includes('Organization')) {
       item['@id'] = canonicalOrigin + '/#organization';
       item.url = canonicalOrigin + '/';
+      if (Array.isArray(item.sameAs)) {
+        item.sameAs = item.sameAs.filter(
+          (u) => typeof u === 'string' && !/kotacreative|kota\.co\.uk|kotalondon|x\.com|twitter\.com/i.test(u)
+        );
+      }
     }
   }
 
