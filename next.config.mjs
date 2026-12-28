@@ -36,6 +36,25 @@ const config = {
       { source: '/__assets/:asset*', headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, s-maxage=86400' }] },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: '/service/visual-identity',
+        destination: '/brand-identity-creative',
+        statusCode: 301,
+      },
+      {
+        source: '/services/apps-development',
+        destination: '/app-design-development',
+        statusCode: 301,
+      },
+      {
+        source: '/services/marketing-advertising',
+        destination: '/marketing',
+        statusCode: 301,
+      },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [
