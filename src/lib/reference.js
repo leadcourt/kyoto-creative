@@ -3481,17 +3481,21 @@ export async function documentResponse(request, route) {
   const { version } = await readIndex('static-assets.json');
   let html = await readPage(file, temporary);
   html = localizeDocument(html, route);
-  if (route.startsWith('/work/') && route !== '/work/upp') {
-    const targetBreadcrumb = `https://kyotocreative.com${route.replace(/\/$/, '')}/#breadcrumb`;
+  if (route.startsWith('/work/')) {
+    const cleanRoute = route.replace(/\/$/, '');
+    const targetBreadcrumb = `https://kyotocreative.com${cleanRoute}/#breadcrumb`;
     const escTarget = targetBreadcrumb.replaceAll('/', '\\/');
-    html = html
-      .replaceAll('https://kyotocreative.com/work/upp/#breadcrumb', targetBreadcrumb)
-      .replaceAll('https://kota.co.uk/work/upp/#breadcrumb', targetBreadcrumb)
-      .replaceAll('https:\\/\\/kyotocreative.com\\/work\\/upp\\/#breadcrumb', escTarget)
-      .replaceAll('https:\\/\\/kota.co.uk\\/work\\/upp\\/#breadcrumb', escTarget)
-      .replaceAll('"/work/upp/#breadcrumb"', `"${targetBreadcrumb}"`)
-      .replaceAll('\\"/work/upp/#breadcrumb\\"', `\\"${targetBreadcrumb}\\"`)
-      .replaceAll('\\"\\/work\\/upp\\/#breadcrumb\\"', `\\"${escTarget}\\"`);
+    for (const legacySlug of ['upp', 'bucher-suter', 'finura']) {
+      if (cleanRoute === `/work/${legacySlug}`) continue;
+      html = html
+        .replaceAll(`https://kyotocreative.com/work/${legacySlug}/#breadcrumb`, targetBreadcrumb)
+        .replaceAll(`https://kota.co.uk/work/${legacySlug}/#breadcrumb`, targetBreadcrumb)
+        .replaceAll(`https:\\/\\/kyotocreative.com\\/work\\/${legacySlug}\\/#breadcrumb`, escTarget)
+        .replaceAll(`https:\\/\\/kota.co.uk\\/work\\/${legacySlug}\\/#breadcrumb`, escTarget)
+        .replaceAll(`"/work/${legacySlug}/#breadcrumb"`, `"${targetBreadcrumb}"`)
+        .replaceAll(`\\"/work/${legacySlug}/#breadcrumb\\"`, `\\"${targetBreadcrumb}\\"`)
+        .replaceAll(`\\"\\/work\\/${legacySlug}\\/#breadcrumb\\"`, `\\"${escTarget}\\"`);
+    }
   }
   const migratedMedia = [
     ['app/uploads/2023/11/bento3-14-500x500.jpg', '/images/bento3-14-500x500.jpg'],
