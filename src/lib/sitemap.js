@@ -5,6 +5,13 @@ const BASE_URL = 'https://www.kyotocreative.com';
 const CANONICAL_PAGES = [
   { url: 'https://www.kyotocreative.com/', changefreq: 'weekly', priority: '1.0' },
   { url: 'https://www.kyotocreative.com/work', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.kyotocreative.com/work/88pilot', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://www.kyotocreative.com/work/leadcourt', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://www.kyotocreative.com/work/interactfinancial.ca', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://www.kyotocreative.com/work/green-square-infra', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://www.kyotocreative.com/work/johnruggieri', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://www.kyotocreative.com/work/seven-gate-holdings', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://www.kyotocreative.com/work/hr-training-partners', changefreq: 'monthly', priority: '0.8' },
   { url: 'https://www.kyotocreative.com/contact', changefreq: 'monthly', priority: '0.8' },
   { url: 'https://www.kyotocreative.com/marketing', changefreq: 'weekly', priority: '0.9' },
   { url: 'https://www.kyotocreative.com/brand-strategy-positioning', changefreq: 'monthly', priority: '0.8' },

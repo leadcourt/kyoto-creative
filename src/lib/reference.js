@@ -3359,10 +3359,17 @@ function configureDocumentMetadata(html, route) {
     });
   });
   if (!/<\/head>/i.test(html)) throw new Error('Cannot add site metadata: document head is missing');
+  const noindexWorkRoutes = new Set(['/work/navarino', '/work/mgn-events', '/work/the-goat-agency']);
+  if (noindexWorkRoutes.has(route)) {
+    html = html.replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi, '');
+  }
+  const robotsNoindexTag = noindexWorkRoutes.has(route)
+    ? '<meta name="robots" content="noindex, follow">\n'
+    : '';
   const canonicalLink = route === '/' && !hasCanonical
     ? '<link rel="canonical" href="https://www.kyotocreative.com/">'
     : '';
-  return html.replace(/<\/head>/i, `${canonicalLink}${faviconLinks}</head>`);
+  return html.replace(/<\/head>/i, `${robotsNoindexTag}${canonicalLink}${faviconLinks}</head>`);
 }
 
 function adjustJohnRuggieriQuote(content, route) {
@@ -3388,7 +3395,7 @@ function adjustJohnRuggieriQuote(content, route) {
 export async function documentResponse(request, route) {
   const routes = await readIndex('routes.json');
   route = route.replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '') || '/';
-  if (retiredServiceRoutes.has(route)) return new Response('Page not found.', { status: 404 });
+  if (retiredServiceRoutes.has(route) || route === '/work/finura') return new Response('Page not found.', { status: 404 });
   const key = pageKey(route, new URL(request.url).search);
   const redirects = await readIndex('redirects.json');
   if (redirects[key]) return Response.redirect(new URL(redirects[key], request.url), 307);
