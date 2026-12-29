@@ -302,11 +302,11 @@ export function renderSanityBlogPostHtml(templateHtml, post) {
     post.seo?.metaDescription?.trim() ||
     post.excerpt?.trim() ||
     `${title} — Insights from Kyoto Creative.`;
-  const canonicalUrl = `https://www.kyotocreative.com/blog/${slug}`;
+  const canonicalUrl = `https://kyotocreative.com/blog/${slug}`;
   const ogImageUrl =
     post.seo?.ogImage?.asset?.url ||
     post.featuredImage?.asset?.url ||
-    'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg';
+    'https://kyotocreative.com/images/kyoto-social-sharing.jpg';
   const ogImageWidth =
     post.seo?.ogImage?.asset?.metadata?.dimensions?.width ||
     post.featuredImage?.asset?.metadata?.dimensions?.width ||
@@ -351,7 +351,7 @@ export function renderSanityBlogPostHtml(templateHtml, post) {
   const authorNode =
     author && author !== 'Kyoto Creative'
       ? { '@type': 'Person', name: author }
-      : { '@id': 'https://www.kyotocreative.com/#organization' };
+      : { '@id': 'https://kyotocreative.com/#organization' };
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -366,7 +366,7 @@ export function renderSanityBlogPostHtml(templateHtml, post) {
         ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
         ...(post._updatedAt || post.publishedAt ? { dateModified: post._updatedAt || post.publishedAt } : {}),
         mainEntityOfPage: { '@id': canonicalUrl },
-        publisher: { '@id': 'https://www.kyotocreative.com/#organization' },
+        publisher: { '@id': 'https://kyotocreative.com/#organization' },
         image: { '@id': `${canonicalUrl}#primaryimage` },
         thumbnailUrl: ogImageUrl,
         articleSection: [category],
@@ -378,7 +378,7 @@ export function renderSanityBlogPostHtml(templateHtml, post) {
         url: canonicalUrl,
         name: seoTitle,
         description: seoDescription,
-        isPartOf: { '@id': 'https://www.kyotocreative.com/#website' },
+        isPartOf: { '@id': 'https://kyotocreative.com/#website' },
         primaryImageOfPage: { '@id': `${canonicalUrl}#primaryimage` },
         image: { '@id': `${canonicalUrl}#primaryimage` },
         thumbnailUrl: ogImageUrl,
@@ -400,29 +400,29 @@ export function renderSanityBlogPostHtml(templateHtml, post) {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kyotocreative.com/' },
-          { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.kyotocreative.com/blog' },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://kyotocreative.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://kyotocreative.com/blog' },
           { '@type': 'ListItem', position: 3, name: title },
         ],
       },
       {
         '@type': 'WebSite',
-        '@id': 'https://www.kyotocreative.com/#website',
-        url: 'https://www.kyotocreative.com/',
+        '@id': 'https://kyotocreative.com/#website',
+        url: 'https://kyotocreative.com/',
         name: 'Kyoto Creative',
-        publisher: { '@id': 'https://www.kyotocreative.com/#organization' },
+        publisher: { '@id': 'https://kyotocreative.com/#organization' },
         inLanguage: 'en-US',
       },
       {
         '@type': 'Organization',
-        '@id': 'https://www.kyotocreative.com/#organization',
+        '@id': 'https://kyotocreative.com/#organization',
         name: 'Kyoto Creative',
-        url: 'https://www.kyotocreative.com/',
+        url: 'https://kyotocreative.com/',
         logo: {
           '@type': 'ImageObject',
-          '@id': 'https://www.kyotocreative.com/#/schema/logo/image/',
-          url: 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg',
-          contentUrl: 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg',
+          '@id': 'https://kyotocreative.com/#/schema/logo/image/',
+          url: 'https://kyotocreative.com/images/kyoto-social-sharing.jpg',
+          contentUrl: 'https://kyotocreative.com/images/kyoto-social-sharing.jpg',
           width: 1200,
           height: 630,
           caption: 'Kyoto Creative',

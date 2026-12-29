@@ -204,8 +204,8 @@ export function localize(text) {
   text = text.replaceAll('https:\\/\\/content.kota.co.uk\\/app\\/uploads\\/2025\\/08\\/GOAT-Hero.mp4', '\\/videos\\/GOAT-Hero.mp4');
   text = text.replaceAll('Kota have an exceptional team', 'Kyoto Creative has an exceptional team');
   text = text.replaceAll('hello@kota.co.uk', 'business@kyotocreative.com');
-  text = text.replaceAll('https://content.kota.co.uk/app/uploads/2024/03/kota-social-sharing.jpg', 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg');
-  text = text.replaceAll('/__assets/content.kota.co.uk/app/uploads/2024/03/kyoto-social-sharing.jpg', 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg');
+  text = text.replaceAll('https://content.kota.co.uk/app/uploads/2024/03/kota-social-sharing.jpg', 'https://kyotocreative.com/images/kyoto-social-sharing.jpg');
+  text = text.replaceAll('/__assets/content.kota.co.uk/app/uploads/2024/03/kyoto-social-sharing.jpg', 'https://kyotocreative.com/images/kyoto-social-sharing.jpg');
   text = text.replaceAll('kotaverceCta', 'kyotoCta');
   text = text.replaceAll('kota-social-sharing.jpg', 'kyoto-social-sharing.jpg');
   text = text.replaceAll('@kotacreative', '');
