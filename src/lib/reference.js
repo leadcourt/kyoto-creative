@@ -3481,6 +3481,18 @@ export async function documentResponse(request, route) {
   const { version } = await readIndex('static-assets.json');
   let html = await readPage(file, temporary);
   html = localizeDocument(html, route);
+  if (route.startsWith('/work/') && route !== '/work/upp') {
+    const targetBreadcrumb = `https://kyotocreative.com${route.replace(/\/$/, '')}/#breadcrumb`;
+    const escTarget = targetBreadcrumb.replaceAll('/', '\\/');
+    html = html
+      .replaceAll('https://kyotocreative.com/work/upp/#breadcrumb', targetBreadcrumb)
+      .replaceAll('https://kota.co.uk/work/upp/#breadcrumb', targetBreadcrumb)
+      .replaceAll('https:\\/\\/kyotocreative.com\\/work\\/upp\\/#breadcrumb', escTarget)
+      .replaceAll('https:\\/\\/kota.co.uk\\/work\\/upp\\/#breadcrumb', escTarget)
+      .replaceAll('"/work/upp/#breadcrumb"', `"${targetBreadcrumb}"`)
+      .replaceAll('\\"/work/upp/#breadcrumb\\"', `\\"${targetBreadcrumb}\\"`)
+      .replaceAll('\\"\\/work\\/upp\\/#breadcrumb\\"', `\\"${escTarget}\\"`);
+  }
   const migratedMedia = [
     ['app/uploads/2023/11/bento3-14-500x500.jpg', '/images/bento3-14-500x500.jpg'],
     ['app/uploads/2025/09/Bento1-compressed.mp4', '/videos/Bento1-compressed.mp4'],
