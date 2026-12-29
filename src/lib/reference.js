@@ -740,6 +740,13 @@ function replaceWebDesignProcessHtml(html) {
 }
 
 function replaceGrowthMarketingProcessHtml(html) {
+  html = injectRemoveSectionsScript(html, [
+    'Our Results',
+    'What our clients say',
+    'What our clients say.',
+    'Related Articles',
+    'Related Projects',
+  ]);
   const sectionPattern = /<section class="Timeline_timeline__[^"]*"[\s\S]*?<\/section>/g;
   return html.replace(sectionPattern, section => {
     if (!section.includes(growthMarketingProcess.heading)) return section;
@@ -979,6 +986,9 @@ function replaceWorkArchiveHtml(html) {
   if (html.includes(target)) {
     return html.replace(target, workArchiveStaticHtml);
   }
+  html = html
+    .replaceAll('kotaverceCta', 'kyotoCta')
+    .replaceAll('/__assets/content.kota.co.uk/app/uploads/2024/03/kyoto-social-sharing.jpg', 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg');
   return html;
 }
 
@@ -1052,6 +1062,9 @@ function removeSectionByClassHtml(html, className) {
     depth += match[0].startsWith('</') ? -1 : 1;
     if (depth === 0) return html.slice(0, start) + html.slice(tags.lastIndex);
   }
+  html = html
+    .replaceAll('kotaverceCta', 'kyotoCta')
+    .replaceAll('/__assets/content.kota.co.uk/app/uploads/2024/03/kyoto-social-sharing.jpg', 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg');
   return html;
 }
 
@@ -1235,6 +1248,7 @@ function replaceHomepageServicesFlightRow(row) {
         ];
 
         value.services[2].heading = 'AI Automations';
+        value.services[2].link = { slug: "ai-automations", parent: null };
         value.services[2].tags = [
           { id: "cG9zdDo4OTQ=", slug: "autonomous-ai-agents-copilots", title: "Autonomous AI Agents & Copilots" },
           { id: "cG9zdDo4OTA=", slug: "workflow-orchestration-api-integration", title: "Workflow Orchestration & API Integration" },
@@ -1650,6 +1664,18 @@ function replaceToneOfVoiceCopy(text) {
   ).replace(
     'Introducing the Brand Pulse Audit tool. See where your brand’s thriving—and where it needs a little CPR.',
     'We implement conversion tracking, monitor campaign metrics and translate performance data into actionable insights that help improve advertising results.',
+  ).replaceAll(
+    'Paid Media & Performance',
+    'Performance Tracking & Analytics',
+  ).replaceAll(
+    '>Performance Tracking & Analytics</a>',
+    '>Paid Media & Performance</a>',
+  ).replaceAll(
+    '"title":"Performance Tracking & Analytics"',
+    '"title":"Paid Media & Performance"',
+  ).replace(
+    'We plan and run paid advertising that stays rooted in your brand strategy. Creative, messaging, and targeting work together — so your spend actually drives results instead of noise.',
+    'We implement conversion tracking, monitor campaign metrics and translate performance data into actionable insights that help improve advertising results.',
   );
 }
 
@@ -1708,11 +1734,46 @@ function replaceBrandIdentityCreativeCopy(text) {
   ).replace(
     'Performance Tracking & Analytics',
     'Packaging & Product Design',
+  ).replaceAll(
+    'Paid Media & Performance',
+    'Packaging & Product Design',
+  ).replaceAll(
+    '>Packaging & Product Design</a>',
+    '>Paid Media & Performance</a>',
+  ).replaceAll(
+    '"title":"Packaging & Product Design"',
+    '"title":"Paid Media & Performance"',
+  ).replaceAll(
+    'href="/service/content-campaigns-pr">Paid Media &amp; Performance</a>',
+    'href="/service/paid-media-performance">Paid Media &amp; Performance</a>',
+  ).replaceAll(
+    'href="/service/content-campaigns-pr">Paid Media & Performance</a>',
+    'href="/service/paid-media-performance">Paid Media & Performance</a>',
+  ).replaceAll(
+    '"slug":"content-campaigns-pr","title":"Paid Media & Performance"',
+    '"slug":"paid-media-performance","title":"Paid Media & Performance"',
+  ).replace(
+    'We implement conversion tracking, monitor campaign metrics and translate performance data into actionable insights that help improve advertising results.',
+    "We design thoughtful packaging and product visuals that reflect your brand's quality and personality. From shelf appeal to the unboxing experience, we help create stronger connections with customers.",
   );
 }
 
+function injectRemoveSectionsScript(text, targets) {
+  if (!text.includes('</body>')) return text;
+  const targetsJson = JSON.stringify(targets);
+  const script = `<script>(function(){var targets=${targetsJson};function rm(){var els=document.querySelectorAll("h1,h2,h3,h4,p");for(var i=0;i<els.length;i++){var t=els[i].textContent?els[i].textContent.trim():"";if(targets.indexOf(t)!==-1){var s=els[i].closest("section");if(s)s.remove();}}}function init(){rm();if(typeof MutationObserver!=="undefined"&&document.body){new MutationObserver(rm).observe(document.body,{childList:true,subtree:true});}}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}setTimeout(rm,300);setTimeout(rm,1000);})();</script>`;
+  return text.replace('</body>', script + '</body>');
+}
+
 function replaceCreativeWebDesignCopy(text) {
-  return text.replace(
+  const updated = injectRemoveSectionsScript(text, [
+    'Looks good. Works better.',
+    'What our clients say',
+    'What our clients say.',
+    'Related Articles',
+    'Related Projects',
+  ]);
+  return updated.replace(
     'Designed for <em>attention.</em>',
     'Digital experiences built to move businesses forward.',
   ).replace(
@@ -1764,7 +1825,15 @@ function replaceCreativeWebDesignCopy(text) {
 }
 
 function replaceWebDevelopmentCopy(text) {
-  return text.replace(
+  const updated = injectRemoveSectionsScript(text, [
+    'Looks good. Works harder.',
+    'Looks good. Works better.',
+    'What our clients say',
+    'What our clients say.',
+    'Related Articles',
+    'Related Projects',
+  ]);
+  return updated.replace(
     /Clean code[\s\S]{0,300}?heart\./,
     'Great products begin with experiences designed around people.',
   ).replace(
@@ -1798,7 +1867,15 @@ function replaceWebDevelopmentCopy(text) {
 }
 
 function replaceWordPressCmsCopy(text) {
-  return text.replace(
+  const updated = injectRemoveSectionsScript(text, [
+    'Looks good. Works harder.',
+    'Looks good. Works better.',
+    'What our clients say',
+    'What our clients say.',
+    'Related Articles',
+    'Related Projects',
+  ]);
+  return updated.replace(
     'Create, update, repeat.',
     'From ambitious ideas to applications people love to use.',
   ).replace(
@@ -1844,7 +1921,10 @@ function replaceWordPressCmsCopy(text) {
 }
 
 function replaceSeoGeoCopy(text) {
-  return text.replace(
+  const updated = injectRemoveSectionsScript(text, [
+    'Visibility with staying power.',
+  ]);
+  return updated.replace(
     'Keep up with <em> search.</em>',
     'Build AI that doesn\'t just respond. It gets things done.',
   ).replace(
@@ -1890,7 +1970,10 @@ function replaceSeoGeoCopy(text) {
 }
 
 function replaceCopywritingCopy(text) {
-  return text.replace(
+  const updated = injectRemoveSectionsScript(text, [
+    'Clearer words. Stronger action.',
+  ]);
+  return updated.replace(
     'Words that feel <em>alive.</em>',
     'Make your business operations work smarter, not harder.',
   ).replace(
@@ -2421,6 +2504,11 @@ function removeSevenGateServiceLabelDots(text) {
 }
 
 const pageSEOMap = new Map([
+  ['/start-your-project', {
+    title: 'Start Your Project | Kyoto Creative',
+    description: 'Start your project with Kyoto Creative. Tell us about your brand, website, or AI automation goals.',
+    canonical: 'https://www.kyotocreative.com/start-your-project',
+  }],
   ['/', {
     title: 'Kyoto Creative | Marketing, Web & AI Automation Agency',
     description: 'Kyoto Creative is a marketing, web & AI automation agency. Brand strategy, high-converting websites and practical AI systems that drive real growth.',
@@ -2577,11 +2665,11 @@ const pageSEOMap = new Map([
     h1: 'AI Automations That Actually Work',
     canonical: 'https://www.kyotocreative.com/ai-automations',
   }],
-  ['/service/growth-marketing', {
+  ['/service/ai-automations', {
     title: 'AI Automations & Intelligent Agents | Kyoto Creative',
     description: 'Practical AI automations: intelligent document processing, autonomous AI agents & copilots, and workflow orchestration. Scale smarter with Kyoto Creative.',
     h1: 'AI Automations That Actually Work',
-    canonical: 'https://www.kyotocreative.com/ai-automations',
+    canonical: 'https://www.kyotocreative.com/service/ai-automations',
   }],
   ['/intelligent-document-data-processing', {
     title: 'Intelligent Document & Data Processing | Kyoto Creative',
@@ -2619,6 +2707,48 @@ const pageSEOMap = new Map([
     h1: 'Workflow Orchestration & API Integration',
     canonical: 'https://www.kyotocreative.com/workflow-orchestration-api-integration',
   }],
+  ['/work/88pilot', {
+    title: '88Pilot AI HR Compliance Platform | Kyoto Creative Case Study',
+    description: 'We built 88Pilot, an AI-powered HR compliance platform that helps US businesses manage regulations, training, and risk in one place.',
+    h1: 'Building an AI-Powered HR Compliance Platform',
+    canonical: 'https://www.kyotocreative.com/work/88pilot',
+  }],
+  ['/work/leadcourt', {
+    title: 'LeadCourt Growth: 10,000 Users in 6 Months | Kyoto Creative',
+    description: 'We helped LeadCourt grow from early traction to 10,000 users in six months through paid ads, SEO, and multi-channel marketing.',
+    h1: 'From Early Traction to 10,000 Users in Six Months',
+    canonical: 'https://www.kyotocreative.com/work/leadcourt',
+  }],
+  ['/work/interactfinancial.ca', {
+    title: 'Interact Financial Website: 43,000 Visits in 3 Months | Kyoto Creative',
+    description: 'We designed and launched a new website for Interact Financial that drove 43,000 visits in just three months.',
+    h1: '43,000 Website Visits in 3 Months',
+    canonical: 'https://www.kyotocreative.com/work/interactfinancial.ca',
+  }],
+  ['/work/green-square-infra', {
+    title: 'Green Square Infra Website & Ads | Kyoto Creative Results',
+    description: 'We built a high-performing website for Green Square Infra and ran paid ads that delivered strong traffic and lead results.',
+    h1: 'Website Design & Paid Ads That Delivered Results',
+    canonical: 'https://www.kyotocreative.com/work/green-square-infra',
+  }],
+  ['/work/johnruggieri', {
+    title: 'John Ruggieri Brand & Website Redesign | Kyoto Creative',
+    description: 'We created a new brand identity and website for John Ruggieri to give his artistic work a stronger digital presence.',
+    h1: 'Turning Artistic Talent into a Stronger Digital Presence',
+    canonical: 'https://www.kyotocreative.com/work/johnruggieri',
+  }],
+  ['/work/seven-gate-holdings', {
+    title: 'Seven Gate Holdings Brand Strategy & Website | Kyoto Creative',
+    description: 'We helped Seven Gate Holdings find clearer brand direction with a new strategy, identity, and website.',
+    h1: 'How Seven Gate Holdings Found Brand Clarity Through a New Strategy',
+    canonical: 'https://www.kyotocreative.com/work/seven-gate-holdings',
+  }],
+  ['/work/hr-training-partners', {
+    title: 'HR Training Partners Brand & Website | Kyoto Creative Case Study',
+    description: 'We developed a fresh brand and website for HR Training Partners to better position them in modern wealth management.',
+    h1: 'A New Vision for Modern Wealth Management',
+    canonical: 'https://www.kyotocreative.com/work/hr-training-partners',
+  }],
 ]);
 
 function getCanonicalServiceRoute(route) {
@@ -2633,7 +2763,7 @@ function getCanonicalServiceRoute(route) {
     '/website-design-development': '/service/website-design-development',
     '/product-design-ux': '/service/product-design-ux',
     '/app-design-development': '/service/app-design-development',
-    '/ai-automations': '/service/growth-marketing',
+    '/ai-automations': '/service/ai-automations',
     '/intelligent-document-data-processing': '/service/intelligent-document-data-processing',
     '/autonomous-ai-agents-copilots': '/service/autonomous-ai-agents-copilots',
     '/workflow-orchestration-api-integration': '/service/workflow-orchestration-api-integration',
@@ -2706,7 +2836,7 @@ const servicePageNameReplacements = new Map([
     ['<h1>Award-winning WordPress and Sanity CMS agency</h1>', '<h1>App Design &amp; Development</h1>'],
     ['"children":"Award-winning WordPress and Sanity CMS agency"', '"children":"App Design & Development"'],
   ]],
-  ['/service/growth-marketing', [
+  ['/service/ai-automations', [
     ['<h1>Growth marketing services</h1>', '<h1>AI Automations That Actually Work</h1>'],
     ['<h1>AI Automations services</h1>', '<h1>AI Automations That Actually Work</h1>'],
     ['"children":"Growth marketing services"', '"children":"AI Automations That Actually Work"'],
@@ -2745,6 +2875,7 @@ function replaceServicePageName(text, route) {
 const retiredServiceRoutes = new Set([
   '/service/brand-strategy-and-identity',
   '/service/web-design-development',
+  '/service/growth-marketing',
   '/service/brand-strategy',
   '/service/brand-identity-design',
   '/service/tone-of-voice',
@@ -2944,7 +3075,7 @@ const pageBreadcrumbsMap = new Map([
     { name: 'Home', item: 'https://www.kyotocreative.com/' },
     { name: 'AI Automations' }
   ]],
-  ['/service/growth-marketing', [
+  ['/service/ai-automations', [
     { name: 'Home', item: 'https://www.kyotocreative.com/' },
     { name: 'AI Automations' }
   ]],
@@ -3158,6 +3289,19 @@ function configureDocumentMetadata(html, route) {
   html = html.replace(/<meta\b[^>]*name=["']twitter:site["'][^>]*>/gi, '');
 
   if (seo) {
+    if ((route === '/work/green-square-infra' || route === '/work/johnruggieri' || route === '/work/seven-gate-holdings' || route === '/work/hr-training-partners') && seo.h1) {
+      const escapedH1 = escapeHtml(seo.h1);
+      html = html.replace(
+        /(<h1\b[^>]*>\s*<span\b[^>]*class=["'][^"']*LineByLine_headingOuter__JmusT[^"']*["'][^>]*>\s*<span>)[\s\S]*?(<\/span>\s*<\/span>\s*<\/h1>)/i,
+        `$1${escapedH1}$2`
+      );
+      if (route === '/work/green-square-infra') {
+        html = html.replace(
+          /\\"Turning Digital Marketing into a Lead Generation Engine\\"/g,
+          `\\"${seo.h1.replace(/"/g, '\\"')}\\"`
+        );
+      }
+    }
     // Strip any existing title, description, og:*, twitter:*, canonical
     html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/gi, '');
     html = html.replace(/<meta\b[^>]*name=["']description["'][^>]*>/gi, '');
@@ -3305,6 +3449,23 @@ export async function documentResponse(request, route) {
   const { version } = await readIndex('static-assets.json');
   let html = await readPage(file, temporary);
   html = localizeDocument(html, route);
+  const migratedMedia = [
+    ['app/uploads/2023/11/bento3-14-500x500.jpg', '/images/bento3-14-500x500.jpg'],
+    ['app/uploads/2025/09/Bento1-compressed.mp4', '/videos/Bento1-compressed.mp4'],
+    ['app/uploads/2025/09/Bento2a-compressed.mp4', '/videos/Bento2a-compressed.mp4'],
+    ['app/uploads/2025/06/bento-02.mp4', '/videos/bento-02.mp4'],
+    ['app/uploads/2025/06/bento-03-500x500.jpg', '/images/bento-03-500x500.jpg'],
+    ['app/uploads/2025/08/GOAT-Hero.mp4', '/videos/GOAT-Hero.mp4'],
+  ];
+  for (const [srcPath, localPath] of migratedMedia) {
+    const escSrc = srcPath.replaceAll('/', '\\/');
+    const escLocal = localPath.replaceAll('/', '\\/');
+    html = html
+      .replaceAll(`https://kota-content.b-cdn.net/${srcPath}`, localPath)
+      .replaceAll(`/__assets/kota-content.b-cdn.net/${srcPath}`, localPath)
+      .replaceAll(`https:\\/\\/kota-content.b-cdn.net\\/${escSrc}`, escLocal)
+      .replaceAll(`\\/__assets\\/kota-content.b-cdn.net\\/${escSrc}`, escLocal);
+  }
   html = adjustJohnRuggieriQuote(html, route);
   html = configureDocumentMetadata(html, route);
   html = html.replace(/((?:src|href)="\/_next\/static\/[^"?]+\.(?:js|css))"/g, '$1?replica=' + version + '"');
@@ -3361,7 +3522,7 @@ export async function documentResponse(request, route) {
     ? '<style>.Hero_hero__18Xqo h1{opacity:0!important}</style>'
     : '';
   const cRoute = getCanonicalServiceRoute(route);
-  const processStyle = cRoute === '/service/growth-marketing' || cRoute === '/service/web-app'
+  const processStyle = cRoute === '/service/ai-automations' || cRoute === '/service/web-app'
     ? '<style>.growth-marketing-process-timeline [class^="Timeline_workInvolved__"],.growth-marketing-process-timeline [class*=" Timeline_workInvolved__"],.growth-marketing-process-timeline [class^="Timeline_duration__"],.growth-marketing-process-timeline [class*=" Timeline_duration__"],.growth-marketing-process-timeline [class^="Timeline_bottomTimeline__"],.growth-marketing-process-timeline [class*=" Timeline_bottomTimeline__"],.web-design-process-timeline [class^="Timeline_workInvolved__"],.web-design-process-timeline [class*=" Timeline_workInvolved__"],.web-design-process-timeline [class^="Timeline_duration__"],.web-design-process-timeline [class*=" Timeline_duration__"],.web-design-process-timeline [class^="Timeline_bottomTimeline__"],.web-design-process-timeline [class*=" Timeline_bottomTimeline__"]{display:none!important}</style>'
     : '';
   const contactEmailStyle = (route === '/contact' || route === '/contact/')
@@ -3850,6 +4011,9 @@ export async function documentResponse(request, route) {
     : '';
   html = html.replace('<head>', '<head>' + blogPageStyle + agenciesPageStyle + b2bTechPageStyle + healthcarePageStyle + mediaEntertainmentPageStyle + retailPageStyle + partnersStyle + homepageFooterStyle + serviceHeroLabelStyle + processStyle + contactEmailStyle + agencyEmailStyle + brandStrategyResultsStyle + brandStrategyTestimonialsStyle + toneHeadlineStyle + brandIdentityHeadlineStyle + creativeWebDesignHeadlineStyle + webDevelopmentHeadlineStyle + wordPressCmsHeadlineStyle + seoGeoHeadlineStyle + copywritingHeadlineStyle + sitecareHeadlineStyle + leadcourtQuoteStyle + pilot88MockupStyle + leadcourtMockupStyle + interactHeroStyle + greenSquareBannersStyle + johnRuggieriVideoStyle + lazyImageLayoutStyle + '<base href="' + base + '">' + boot);
   html = html.replace(/<script[^>]*src="https:\/\/(?:www\.)?(?:googletagmanager\.com|vercel\.live)[^>]*><\/script>/g, '');
+  html = html
+    .replaceAll('kotaverceCta', 'kyotoCta')
+    .replaceAll('/__assets/content.kota.co.uk/app/uploads/2024/03/kyoto-social-sharing.jpg', 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg');
   return html;
   });
   if (route === '/') {

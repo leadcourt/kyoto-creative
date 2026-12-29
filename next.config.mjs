@@ -53,6 +53,11 @@ const config = {
         destination: '/marketing',
         statusCode: 301,
       },
+      {
+        source: '/service/growth-marketing',
+        destination: '/service/ai-automations',
+        statusCode: 301,
+      },
     ];
   },
   async rewrites() {

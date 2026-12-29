@@ -5,18 +5,20 @@ const serviceRouteReplacements = [
   ['/service/brand-strategy-and-identity', '/service/marketing'],
   ['service/web-design-development', 'service/web-app'],
   ['/service/web-design-development', '/service/web-app'],
+  ['service/growth-marketing', 'service/ai-automations'],
+  ['/service/growth-marketing', '/service/ai-automations'],
   ['service/brand-strategy', 'service/brand-strategy-positioning'],
   ['/service/brand-strategy', '/service/brand-strategy-positioning'],
-  ['service/brand-identity-design', 'service/content-campaigns-pr'],
-  ['/service/brand-identity-design', '/service/content-campaigns-pr'],
-  ['service/tone-of-voice', 'service/paid-media-performance'],
-  ['/service/tone-of-voice', '/service/paid-media-performance'],
+  ['service/brand-identity-design', 'service/brand-identity-creative'],
+  ['/service/brand-identity-design', '/service/brand-identity-creative'],
+  ['service/tone-of-voice', 'service/content-campaigns-pr'],
+  ['/service/tone-of-voice', '/service/content-campaigns-pr'],
   ['service/creative-web-design', 'service/website-design-development'],
   ['/service/creative-web-design', '/service/website-design-development'],
-  ['service/web-development', 'service/product-design-ux'],
-  ['/service/web-development', '/service/product-design-ux'],
-  ['service/wordpress-cms', 'service/app-design-development'],
-  ['/service/wordpress-cms', '/service/app-design-development'],
+  ['service/web-development', 'service/app-design-development'],
+  ['/service/web-development', '/service/app-design-development'],
+  ['service/wordpress-cms', 'service/product-design-ux'],
+  ['/service/wordpress-cms', '/service/product-design-ux'],
   ['service/seo-geo', 'service/autonomous-ai-agents-copilots'],
   ['/service/seo-geo', '/service/autonomous-ai-agents-copilots'],
   ['service/copywriting', 'service/workflow-orchestration-api-integration'],
@@ -29,6 +31,8 @@ const serviceNavigationReplacements = [
   ['brand-strategy-and-identity', 'Brand strategy & identity', 'marketing', 'Marketing'],
   ['web-design-development', 'Web design & development', 'web-app', 'Web & App'],
   ['web-design-development', 'Website & App Development', 'web-app', 'Web & App'],
+  ['growth-marketing', 'Growth marketing', 'ai-automations', 'AI Automations'],
+  ['growth-marketing', 'Digital marketing', 'ai-automations', 'AI Automations'],
   ['brand-strategy', 'Brand strategy', 'brand-strategy-positioning', 'Brand Strategy & Positioning'],
   ['brand-identity-design', 'Brand identity design', 'content-campaigns-pr', 'Content Campaigns & PR'],
   ['tone-of-voice', 'Tone of voice', 'paid-media-performance', 'Paid Media & Performance'],
@@ -119,8 +123,8 @@ export function localize(text) {
   text = text.replaceAll('Dive into our projects and the decisions that shaped them.', 'Explore the work we build to help businesses grow.');
   text = text.replaceAll('Creative web design and development, combining brand clarity, craft and commercial momentum to create distinctive digital experiences that help ambitious brands grow.', 'We design and build world class websites and apps that look sharp, feel intuitive, and drive real business results — not just digital decoration.');
   text = text.replaceAll('Creative web design.', 'Website Design & Development');
-  text = text.replaceAll('Web development.', 'Product Design & UX');
-  text = text.replaceAll('Wordpress & CMS.', 'App Design & Development');
+  text = text.replaceAll('Web development.', 'App Design & Development');
+  text = text.replaceAll('Wordpress & CMS.', 'Product Design & UX');
   text = text.replace(/Translate your brand into a digital experience with its own rhythm, personality and point of view\. Creative thinking\s+and intuitive UX come together to create experiences that feel effortless to use and impossible to confuse with anyone else\./g, 'We design and build fast, conversion-focused websites that reflect your brand and turn visitors into customers. Clean design, solid performance, and systems your team can actually manage.');
   text = text.replace(/We build fast, flexible websites that deliver on the creative idea, rather than compromising it\. Clean code, thoughtful interactions and robust technical foundations keep everything running beautifully behind the scenes\./g, 'From concept to launch, we design and develop apps that are simple to use and built for real user behaviour. Mobile-first thinking, clear flows, and technical foundations that scale.');
   text = text.replace(/Your team shouldn’t need a developer every time a sentence changes\. We create flexible, modular content systems that make pages easy to build, edit and evolve without letting the design descend into chaos\./g, 'Before a single screen is designed, we map the experience. User flows, information architecture, and interaction design — so your website or app feels effortless instead of complicated.');
@@ -132,9 +136,9 @@ export function localize(text) {
   text = text.replaceAll('Introducing the Brand Pulse Audit tool. See where your brand’s thriving—and where it needs a little CPR.', 'We plan and run paid advertising that stays rooted in your brand strategy. Creative, messaging, and targeting work together — so your spend actually drives results instead of noise.');
   text = text.replaceAll('Audit your brand in minutes', 'Paid Media & Performance');
   text = text.replaceAll('In a world overrun by AI-sameness, a unique brand voice is more important than ever. We’ll help you sound unmistakably like you, with a voice your team can write from confidently.', 'From campaign ideas to content systems and PR angles, we help you show up with clarity and presence. The goal isn’t just visibility — it’s the right kind of attention.');
-  text = text.replaceAll('Tone of voice.', 'Paid Media & Performance');
+  text = text.replaceAll('Tone of voice.', 'Content, Campaigns & PR');
   text = text.replaceAll('Everything earns its place. We create brand identity systems with intent behind every decision, built to be recognisable, flexible, and credible wherever you show up.', 'We build the visual system and creative assets that make your brand recognisable and consistent — across your website, ads, content, and campaigns.');
-  text = text.replaceAll('Brand identity design.', 'Content Campaigns & PR');
+  text = text.replaceAll('Brand identity design.', 'Brand Identity & Creative');
   text = text.replaceAll('Strong brands start with clear decisions. We find what makes your brand worth choosing, then turn it into positioning, messaging and strategic direction your team can actually use.', 'We define what makes your business worth choosing — then turn it into clear positioning and messaging your marketing, sales, and content can all run on.');
   text = text.replaceAll('Brand strategy.', 'Brand Strategy & Positioning');
   text = text.replaceAll('>Brand strategy</a>', '>Brand Strategy & Positioning</a>');
@@ -174,8 +178,34 @@ export function localize(text) {
   text = text.replaceAll('As Dolly Parton once said: “Find out who you are and do it on purpose.” We’ll give your brand the clarity, conviction, and creativity to do exactly that, then build the identity to prove it.', 'Most brands look and sound the same, and most marketing feels generic. We help you find what actually makes you different, then build the positioning, messaging, creative, and campaigns that turn attention into results.');
   text = text.replaceAll('Brand foundations for businesses ready to grow.', 'Four ways we help you show up and grow.');
   text = text.replaceAll('Strategic branding, brand identity design and tone of voice for businesses ready to define what makes them different and show up with confidence. Based in London, operating globally.', 'Strategic marketing and branding for businesses ready to define what makes them different — and turn that clarity into campaigns, content, and growth that actually perform.');
+  text = text.replaceAll('https://kota-content.b-cdn.net/app/uploads/2025/09/Bento1-compressed.mp4', '/videos/Bento1-compressed.mp4');
+  text = text.replaceAll('https://content.kota.co.uk/app/uploads/2025/09/Bento1-compressed.mp4', '/videos/Bento1-compressed.mp4');
+  text = text.replaceAll('https://kota-content.b-cdn.net/app/uploads/2025/09/Bento2a-compressed.mp4', '/videos/Bento2a-compressed.mp4');
+  text = text.replaceAll('https://content.kota.co.uk/app/uploads/2025/09/Bento2a-compressed.mp4', '/videos/Bento2a-compressed.mp4');
+  text = text.replaceAll('https:\\/\\/kota-content.b-cdn.net\\/app\\/uploads\\/2025\\/09\\/Bento1-compressed.mp4', '\\/videos\\/Bento1-compressed.mp4');
+  text = text.replaceAll('https:\\/\\/content.kota.co.uk\\/app\\/uploads\\/2025\\/09\\/Bento1-compressed.mp4', '\\/videos\\/Bento1-compressed.mp4');
+  text = text.replaceAll('https:\\/\\/kota-content.b-cdn.net\\/app\\/uploads\\/2025\\/09\\/Bento2a-compressed.mp4', '\\/videos\\/Bento2a-compressed.mp4');
+  text = text.replaceAll('https:\\/\\/content.kota.co.uk\\/app\\/uploads\\/2025\\/09\\/Bento2a-compressed.mp4', '\\/videos\\/Bento2a-compressed.mp4');
+  text = text.replaceAll('https://kota-content.b-cdn.net/app/uploads/2023/11/bento3-14-500x500.jpg', '/images/bento3-14-500x500.jpg');
+  text = text.replaceAll('https://content.kota.co.uk/app/uploads/2023/11/bento3-14-500x500.jpg', '/images/bento3-14-500x500.jpg');
+  text = text.replaceAll('https:\\/\\/kota-content.b-cdn.net\\/app\\/uploads\\/2023\\/11\\/bento3-14-500x500.jpg', '\\/images\\/bento3-14-500x500.jpg');
+  text = text.replaceAll('https:\\/\\/content.kota.co.uk\\/app\\/uploads\\/2023\\/11\\/bento3-14-500x500.jpg', '\\/images\\/bento3-14-500x500.jpg');
+  text = text.replaceAll('https://kota-content.b-cdn.net/app/uploads/2025/06/bento-02.mp4', '/videos/bento-02.mp4');
+  text = text.replaceAll('https://content.kota.co.uk/app/uploads/2025/06/bento-02.mp4', '/videos/bento-02.mp4');
+  text = text.replaceAll('https:\\/\\/kota-content.b-cdn.net\\/app\\/uploads\\/2025\\/06\\/bento-02.mp4', '\\/videos\\/bento-02.mp4');
+  text = text.replaceAll('https:\\/\\/content.kota.co.uk\\/app\\/uploads\\/2025\\/06\\/bento-02.mp4', '\\/videos\\/bento-02.mp4');
+  text = text.replaceAll('https://kota-content.b-cdn.net/app/uploads/2025/06/bento-03-500x500.jpg', '/images/bento-03-500x500.jpg');
+  text = text.replaceAll('https://content.kota.co.uk/app/uploads/2025/06/bento-03-500x500.jpg', '/images/bento-03-500x500.jpg');
+  text = text.replaceAll('https:\\/\\/kota-content.b-cdn.net\\/app\\/uploads\\/2025\\/06\\/bento-03-500x500.jpg', '\\/images\\/bento-03-500x500.jpg');
+  text = text.replaceAll('https:\\/\\/content.kota.co.uk\\/app\\/uploads\\/2025\\/06\\/bento-03-500x500.jpg', '\\/images\\/bento-03-500x500.jpg');
+  text = text.replaceAll('https://kota-content.b-cdn.net/app/uploads/2025/08/GOAT-Hero.mp4', '/videos/GOAT-Hero.mp4');
+  text = text.replaceAll('https://content.kota.co.uk/app/uploads/2025/08/GOAT-Hero.mp4', '/videos/GOAT-Hero.mp4');
+  text = text.replaceAll('https:\\/\\/kota-content.b-cdn.net\\/app\\/uploads\\/2025\\/08\\/GOAT-Hero.mp4', '\\/videos\\/GOAT-Hero.mp4');
+  text = text.replaceAll('https:\\/\\/content.kota.co.uk\\/app\\/uploads\\/2025\\/08\\/GOAT-Hero.mp4', '\\/videos\\/GOAT-Hero.mp4');
   text = text.replaceAll('hello@kota.co.uk', 'business@kyotocreative.com');
   text = text.replaceAll('https://content.kota.co.uk/app/uploads/2024/03/kota-social-sharing.jpg', 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg');
+  text = text.replaceAll('/__assets/content.kota.co.uk/app/uploads/2024/03/kyoto-social-sharing.jpg', 'https://www.kyotocreative.com/images/kyoto-social-sharing.jpg');
+  text = text.replaceAll('kotaverceCta', 'kyotoCta');
   text = text.replaceAll('kota-social-sharing.jpg', 'kyoto-social-sharing.jpg');
   text = text.replaceAll('@kotacreative', '');
   text = text.replaceAll("https://www.linkedin.com/company/kota-creative/mycompany/", "https://in.linkedin.com/company/kyoto-creative");
@@ -361,9 +391,10 @@ export function localize(text) {
       '.kyoto-hero-title { display: flex; flex-direction: column; font-family: var(--montreal), sans-serif; font-size: clamp(2.75rem, 5.25vw, 5.5rem); font-weight: 400; line-height: 1; letter-spacing: -0.02em; color: #000; text-transform: none; margin: 0 0 2.5rem; pointer-events: auto; }' +
       '.leadcourt-logo-wrapper, .StatisticsPanel_logo__Y5wQT:has(img[src*="leadcourt"]), .StatisticsPanel_logo__Y5wQT:has(img[alt*="Leadcourt"]) { height: 50px !important; display: flex !important; align-items: center !important; }' +
       '.leadcourt-logo-img, img[src*="leadcourt-logo"], img[data-src*="leadcourt-logo"], .StatisticsPanel_logo__Y5wQT img[alt*="Leadcourt"], .StatisticsPanel_logo__Y5wQT img[src*="leadcourt"] { position: relative !important; width: auto !important; height: auto !important; max-width: 190px !important; max-height: 38px !important; min-width: 0 !important; min-height: 0 !important; object-fit: contain !important; display: block !important; } .greensquare-logo-wrapper, .StatisticsPanel_logo__Y5wQT:has(img[src*="green-square"]), .StatisticsPanel_logo__Y5wQT:has(img[alt*="Green Square"]) { height: 60px !important; display: flex !important; align-items: center !important; } .greensquare-logo-img, img[src*="green-square-logo"], img[data-src*="green-square-logo"], .StatisticsPanel_logo__Y5wQT img[alt*="Green Square"], .StatisticsPanel_logo__Y5wQT img[src*="green-square"] { position: relative !important; width: auto !important; height: auto !important; max-width: 170px !important; max-height: 55px !important; min-width: 0 !important; min-height: 0 !important; object-fit: contain !important; display: block !important; } .sevengate-logo-wrapper, .StatisticsPanel_logo__Y5wQT:has(img[src*="sevengate"]), .StatisticsPanel_logo__Y5wQT:has(img[alt*="Seven Gate"]) { height: 60px !important; display: flex !important; align-items: center !important; } .sevengate-logo-img, img[src*="sevengate-logo"], img[data-src*="sevengate-logo"], .StatisticsPanel_logo__Y5wQT img[alt*="Seven Gate"], .StatisticsPanel_logo__Y5wQT img[src*="sevengate"] { position: relative !important; width: auto !important; height: auto !important; max-width: 75px !important; max-height: 60px !important; min-width: 0 !important; min-height: 0 !important; object-fit: contain !important; display: block !important; } .interact-logo-wrapper, .StatisticsPanel_logo__Y5wQT:has(img[src*="interact"]), .StatisticsPanel_logo__Y5wQT:has(img[alt*="Interact"]) { height: 60px !important; display: flex !important; align-items: center !important; } .interact-logo-img, .StatisticsPanel_logo__Y5wQT img[alt*="Interact"], .StatisticsPanel_logo__Y5wQT img[src*="interact"] { position: relative !important; width: auto !important; height: auto !important; max-width: 175px !important; max-height: 48px !important; min-width: 0 !important; min-height: 0 !important; object-fit: contain !important; display: block !important; }' +
-      '@media (max-width: 768px) { .TestimonialsPanel_description__njfi8 { font-size: 16px !important; line-height: 1.45 !important; } .TestimonialsPanel_name__Spm5c { font-size: 14px !important; line-height: 1.3 !important; } .Testimonials_heading__k0Yyf { font-size: clamp(2rem, 7vw, 2.75rem) !important; } .Work_rightText__zx_Y0 h3 { font-size: clamp(1.75rem, 6.5vw, 2.25rem) !important; line-height: 1.15 !important; } }' +
-      'body:has(.StartYourProject_startYourProject__k9Ery) .Header_logo____uDV, header:has(+ .StartYourProject_startYourProject__k9Ery) .Header_logo____uDV { display: none !important; } a[href="/culture"], a[href="/culture/"], li:has(> a[href="/culture"]), li:has(> a[href="/culture/"]) { display: none !important; } .Form_uploads__8vsGL, [class*="Form_uploads"], div:has(> input[name="attachments"]) { display: none !important; } .Culture_text__tkIGz, .Culture_buttonContainer__YAvTa, .BigUps_partners__xRCBU, .LargeCta_mainText__6MrpN, .Team_team__Z__z1, .Culture_culture__lmpEt + .Partners_partners__jBo8y, .TextImageRows_buttonContainer___PqVy:has(a[href*="/brand-pulse"]), .Button_button__JJiqJ:has(a[href*="/brand-pulse"]), a.Button_inner__fnyH6[href*="/brand-pulse"] { display: none !important; } .TestimonialsPanel_logo__m6tmz img[src*="john-ruggieri"], .TestimonialsPanel_logo__m6tmz img[data-src*="john-ruggieri"] { width: auto !important; max-width: 220px !important; max-height: 55px !important; object-fit: contain !important; } .Articles_articlesList__CXW8a > :nth-child(n+4), .Articles_articlesList__CXW8a > a:nth-of-type(n+4) { display: none !important; }' +
+      '@media (max-width: 768px) { .Hero_introText__wboFn { width: auto !important; max-width: 100% !important; } .CarouselSlides_swiperRoot__bWt6k { overflow-x: hidden !important; max-width: 100% !important; } [class*="CarouselSlides_carouselNavigation"] { max-width: 100% !important; overflow-x: auto !important; } .Footer_email__nLajh { font-size: clamp(1.25rem, 5.5vw, 2rem) !important; max-width: 100% !important; overflow-wrap: anywhere !important; } .TestimonialsPanel_description__njfi8 { font-size: 16px !important; line-height: 1.45 !important; } .TestimonialsPanel_name__Spm5c { font-size: 14px !important; line-height: 1.3 !important; } .Testimonials_heading__k0Yyf { font-size: clamp(2rem, 7vw, 2.75rem) !important; } .Work_rightText__zx_Y0 h3 { font-size: clamp(1.75rem, 6.5vw, 2.25rem) !important; line-height: 1.15 !important; } }' +
+      'a[href="/culture"], a[href="/culture/"], li:has(> a[href="/culture"]), li:has(> a[href="/culture/"]) { display: none !important; } .Form_uploads__8vsGL, [class*="Form_uploads"], div:has(> input[name="attachments"]) { display: none !important; } .Culture_text__tkIGz, .Culture_buttonContainer__YAvTa, .BigUps_partners__xRCBU, .LargeCta_mainText__6MrpN, .Team_team__Z__z1, .Culture_culture__lmpEt + .Partners_partners__jBo8y, .TextImageRows_buttonContainer___PqVy:has(a[href*="/brand-pulse"]), .Button_button__JJiqJ:has(a[href*="/brand-pulse"]), a.Button_inner__fnyH6[href*="/brand-pulse"] { display: none !important; } .TestimonialsPanel_logo__m6tmz img[src*="john-ruggieri"], .TestimonialsPanel_logo__m6tmz img[data-src*="john-ruggieri"] { width: auto !important; max-width: 220px !important; max-height: 55px !important; object-fit: contain !important; } .Articles_articlesList__CXW8a > :nth-child(n+4), .Articles_articlesList__CXW8a > a:nth-of-type(n+4) { display: none !important; }' +
       '.kyoto-hero-line { display: block; }' +
+      '.FaqsList_heading__kNT8k p, .FaqsList_heading__kNT8k span, section:has([class*="FaqsList"]) .LargeCta_inner__QmWie p, section:has([class*="FaqsList"]) .LargeCta_inner__QmWie span { font-size: clamp(2.5rem, 5vw, 4.5rem) !important; line-height: 1.05 !important; font-weight: 400 !important; letter-spacing: -0.02em !important; }' +
       '@media (max-width: 768px) { .kyoto-hero-title { font-size: clamp(2.25rem, 9vw, 3.5rem); line-height: 1.05; margin-bottom: 1.5rem; } }' +
       '</style><script src="/js/web3forms-client.js" defer></script></head>';
     text = text.replace('</head>', customStyle);
