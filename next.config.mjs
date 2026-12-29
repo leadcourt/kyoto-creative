@@ -58,6 +58,11 @@ const config = {
         destination: '/service/ai-automations',
         statusCode: 301,
       },
+      {
+        source: '/rt-portfolios/interactfinancial',
+        destination: '/work/interactfinancial.ca',
+        statusCode: 301,
+      },
     ];
   },
   async rewrites() {
