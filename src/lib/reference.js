@@ -3395,10 +3395,31 @@ function adjustJohnRuggieriQuote(content, route) {
 export async function documentResponse(request, route) {
   const routes = await readIndex('routes.json');
   route = route.replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '') || '/';
-  if (retiredServiceRoutes.has(route) || route === '/work/finura') return new Response('Page not found.', { status: 404 });
+  if (retiredServiceRoutes.has(route)) {
+    return new Response('Page not found.', { status: 404 });
+  }
   const key = pageKey(route, new URL(request.url).search);
   const redirects = await readIndex('redirects.json');
-  if (redirects[key]) return Response.redirect(new URL(redirects[key], request.url), 307);
+  const retiredWorkRedirects = new Set(['/work/jamie-oliver-veg', '/work/penhaligons']);
+  if (redirects[key] && !retiredWorkRedirects.has(route)) {
+    const status = route.startsWith('/work/') ? 301 : 307;
+    return Response.redirect(new URL(redirects[key], request.url), status);
+  }
+  const approvedWorkRoutes = new Set([
+    '/work/88pilot',
+    '/work/leadcourt',
+    '/work/interactfinancial.ca',
+    '/work/green-square-infra',
+    '/work/johnruggieri',
+    '/work/seven-gate-holdings',
+    '/work/hr-training-partners',
+    '/work/navarino',
+    '/work/mgn-events',
+    '/work/the-goat-agency',
+  ]);
+  if (route.startsWith('/work/') && !approvedWorkRoutes.has(route)) {
+    return new Response('Page not found.', { status: 404 });
+  }
   const variants = await readIndex('variants.json');
   let file = key === route ? routes[route] : variants[key];
   if (route === '/work/hr-training-partners' && !file) {
