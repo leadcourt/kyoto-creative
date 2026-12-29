@@ -11,6 +11,7 @@ const CANONICAL_PAGES = [
   { url: 'https://kyotocreative.com/contact', changefreq: 'monthly', priority: '0.8' },
   { url: 'https://kyotocreative.com/faqs', changefreq: 'monthly', priority: '0.7' },
   { url: 'https://kyotocreative.com/privacy-policy', changefreq: 'yearly', priority: '0.3' },
+  { url: 'https://kyotocreative.com/agency', changefreq: 'monthly', priority: '0.8' },
   // 7 Approved portfolio pages
   { url: 'https://kyotocreative.com/work/88pilot', changefreq: 'monthly', priority: '0.8' },
   { url: 'https://kyotocreative.com/work/leadcourt', changefreq: 'monthly', priority: '0.8' },

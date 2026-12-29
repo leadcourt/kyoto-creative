@@ -63,6 +63,11 @@ const config = {
         destination: '/work/interactfinancial.ca',
         statusCode: 301,
       },
+      {
+        source: '/our-agency',
+        destination: '/agency',
+        statusCode: 301,
+      },
       { source: '/index', destination: '/', statusCode: 301 },
       { source: '/service/branding', destination: '/service/brand-identity-creative', statusCode: 301 },
       { source: '/service/web-app/creative-web-design', destination: '/service/website-design-development', statusCode: 301 },
