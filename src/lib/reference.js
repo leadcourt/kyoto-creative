@@ -3172,7 +3172,9 @@ function updateYoastSchemaGraph(data, route, seo) {
         item.url = seo.canonical;
         item['@id'] = seo.canonical;
       }
-      if (customBreadcrumbList) {
+      if (route === '/') {
+        delete item.breadcrumb;
+      } else if (customBreadcrumbList) {
         item.breadcrumb = { '@id': customBreadcrumbList['@id'] };
       }
     }
@@ -3192,6 +3194,8 @@ function updateYoastSchemaGraph(data, route, seo) {
                 element.item = canonicalOrigin + '/';
               } else if (element.item) {
                 element.item = makeAbsolute(element.item);
+              } else {
+                element.item = canonicalPageUrl;
               }
             }
           }
@@ -3215,13 +3219,13 @@ function updateYoastSchemaGraph(data, route, seo) {
     }
   }
 
-  // Ensure there are no duplicate BreadcrumbList entities in @graph
+  // Ensure there are no duplicate BreadcrumbList entities in @graph (and omit on homepage)
   let seenBreadcrumb = false;
   for (let i = data['@graph'].length - 1; i >= 0; i--) {
     const item = data['@graph'][i];
     const types = Array.isArray(item['@type']) ? item['@type'] : [item['@type']];
     if (types.includes('BreadcrumbList')) {
-      if (seenBreadcrumb) {
+      if (route === '/' || seenBreadcrumb) {
         data['@graph'].splice(i, 1);
       } else {
         seenBreadcrumb = true;
