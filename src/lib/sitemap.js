@@ -3,8 +3,15 @@ import { fetchPublishedBlogPosts } from './sanity/posts.js';
 const BASE_URL = 'https://kyotocreative.com';
 
 const CANONICAL_PAGES = [
+  // 7 Core pages
   { url: 'https://kyotocreative.com/', changefreq: 'weekly', priority: '1.0' },
+  { url: 'https://kyotocreative.com/start-your-project', changefreq: 'monthly', priority: '0.8' },
   { url: 'https://kyotocreative.com/work', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://kyotocreative.com/blog', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/contact', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/faqs', changefreq: 'monthly', priority: '0.7' },
+  { url: 'https://kyotocreative.com/privacy-policy', changefreq: 'yearly', priority: '0.3' },
+  // 7 Approved portfolio pages
   { url: 'https://kyotocreative.com/work/88pilot', changefreq: 'monthly', priority: '0.8' },
   { url: 'https://kyotocreative.com/work/leadcourt', changefreq: 'monthly', priority: '0.8' },
   { url: 'https://kyotocreative.com/work/interactfinancial.ca', changefreq: 'monthly', priority: '0.8' },
@@ -12,20 +19,27 @@ const CANONICAL_PAGES = [
   { url: 'https://kyotocreative.com/work/johnruggieri', changefreq: 'monthly', priority: '0.8' },
   { url: 'https://kyotocreative.com/work/seven-gate-holdings', changefreq: 'monthly', priority: '0.8' },
   { url: 'https://kyotocreative.com/work/hr-training-partners', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://kyotocreative.com/contact', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://kyotocreative.com/marketing', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://kyotocreative.com/brand-strategy-positioning', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://kyotocreative.com/content-campaigns-pr', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://kyotocreative.com/paid-media-performance', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://kyotocreative.com/brand-identity-creative', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://kyotocreative.com/web-app', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://kyotocreative.com/website-design-development', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://kyotocreative.com/product-design-ux', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://kyotocreative.com/app-design-development', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://kyotocreative.com/ai-automations', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://kyotocreative.com/intelligent-document-data-processing', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://kyotocreative.com/autonomous-ai-agents-copilots', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://kyotocreative.com/workflow-orchestration-api-integration', changefreq: 'monthly', priority: '0.8' },
+  // 13 Approved service pages
+  { url: 'https://kyotocreative.com/service/marketing', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://kyotocreative.com/service/brand-strategy-positioning', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/service/content-campaigns-pr', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/service/paid-media-performance', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/service/brand-identity-creative', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/service/web-app', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://kyotocreative.com/service/website-design-development', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/service/product-design-ux', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/service/app-design-development', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/service/ai-automations', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://kyotocreative.com/service/autonomous-ai-agents-copilots', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/service/workflow-orchestration-api-integration', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/service/intelligent-document-data-processing', changefreq: 'monthly', priority: '0.8' },
+  // 6 Industry pages
+  { url: 'https://kyotocreative.com/agencies', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/b2b-tech-software-saas', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/b2b-transformation', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/healthcare', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/media-entertainment', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://kyotocreative.com/retail', changefreq: 'monthly', priority: '0.8' },
 ];
 
 export async function generateSitemapXml() {

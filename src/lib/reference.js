@@ -2549,115 +2549,115 @@ const pageSEOMap = new Map([
     title: 'Marketing Agency | Brand Strategy & Performance | Kyoto Creative',
     description: 'Full-service marketing from Kyoto Creative: brand strategy & positioning, content campaigns & PR, paid media, and brand identity. Results-driven growth.',
     h1: 'Marketing Services That Drive Growth',
-    canonical: 'https://kyotocreative.com/marketing',
+    canonical: 'https://kyotocreative.com/service/marketing',
   }],
   ['/service/marketing', {
     title: 'Marketing Agency | Brand Strategy & Performance | Kyoto Creative',
     description: 'Full-service marketing from Kyoto Creative: brand strategy & positioning, content campaigns & PR, paid media, and brand identity. Results-driven growth.',
     h1: 'Marketing Services That Drive Growth',
-    canonical: 'https://kyotocreative.com/marketing',
+    canonical: 'https://kyotocreative.com/service/marketing',
   }],
   ['/brand-strategy-positioning', {
     title: 'Brand Strategy & Positioning Services | Kyoto Creative',
     description: 'Clear brand strategy and positioning that differentiates you in the market. Kyoto Creative builds frameworks that attract the right clients.',
     h1: 'Brand Strategy & Positioning',
-    canonical: 'https://kyotocreative.com/brand-strategy-positioning',
+    canonical: 'https://kyotocreative.com/service/brand-strategy-positioning',
   }],
   ['/service/brand-strategy-positioning', {
     title: 'Brand Strategy & Positioning Services | Kyoto Creative',
     description: 'Clear brand strategy and positioning that differentiates you in the market. Kyoto Creative builds frameworks that attract the right clients.',
     h1: 'Brand Strategy & Positioning',
-    canonical: 'https://kyotocreative.com/brand-strategy-positioning',
+    canonical: 'https://kyotocreative.com/service/brand-strategy-positioning',
   }],
   ['/content-campaigns-pr', {
     title: 'Content Campaigns & PR Services | Kyoto Creative',
     description: 'Strategic content campaigns and PR that build authority and visibility. Kyoto Creative creates stories that earn attention and trust.',
     h1: 'Content Campaigns & PR',
-    canonical: 'https://kyotocreative.com/content-campaigns-pr',
+    canonical: 'https://kyotocreative.com/service/content-campaigns-pr',
   }],
   ['/service/content-campaigns-pr', {
     title: 'Content Campaigns & PR Services | Kyoto Creative',
     description: 'Strategic content campaigns and PR that build authority and visibility. Kyoto Creative creates stories that earn attention and trust.',
     h1: 'Content Campaigns & PR',
-    canonical: 'https://kyotocreative.com/content-campaigns-pr',
+    canonical: 'https://kyotocreative.com/service/content-campaigns-pr',
   }],
   ['/paid-media-performance', {
     title: 'Paid Media & Performance Marketing | Kyoto Creative',
     description: 'High-ROI paid media and performance marketing. Google Ads, Meta, LinkedIn and more — managed for measurable results by Kyoto Creative.',
     h1: 'Paid Media & Performance Marketing',
-    canonical: 'https://kyotocreative.com/paid-media-performance',
+    canonical: 'https://kyotocreative.com/service/paid-media-performance',
   }],
   ['/service/paid-media-performance', {
     title: 'Paid Media & Performance Marketing | Kyoto Creative',
     description: 'High-ROI paid media and performance marketing. Google Ads, Meta, LinkedIn and more — managed for measurable results by Kyoto Creative.',
     h1: 'Paid Media & Performance Marketing',
-    canonical: 'https://kyotocreative.com/paid-media-performance',
+    canonical: 'https://kyotocreative.com/service/paid-media-performance',
   }],
   ['/service/brand-identity-creative', {
     title: 'Brand Identity & Creative Design | Kyoto Creative',
     description: 'Complete brand identity and creative systems — logo, visual language, guidelines. Distinctive creative that makes your brand unforgettable.',
     h1: 'Brand Identity & Creative',
-    canonical: 'https://kyotocreative.com/brand-identity-creative',
+    canonical: 'https://kyotocreative.com/service/brand-identity-creative',
   }],
   ['/brand-identity-creative', {
     title: 'Brand Identity & Creative Design | Kyoto Creative',
     description: 'Complete brand identity and creative systems — logo, visual language, guidelines. Distinctive creative that makes your brand unforgettable.',
     h1: 'Brand Identity & Creative',
-    canonical: 'https://kyotocreative.com/brand-identity-creative',
+    canonical: 'https://kyotocreative.com/service/brand-identity-creative',
   }],
   ['/service/branding', {
     title: 'Brand Identity & Creative Design | Kyoto Creative',
     description: 'Complete brand identity and creative systems — logo, visual language, guidelines. Distinctive creative that makes your brand unforgettable.',
     h1: 'Brand Identity & Creative',
-    canonical: 'https://kyotocreative.com/brand-identity-creative',
+    canonical: 'https://kyotocreative.com/service/brand-identity-creative',
   }],
   ['/web-app', {
     title: 'Web & App Design and Development Agency | Kyoto Creative',
     description: 'Website design & development, product design & UX, and app design & development from Kyoto Creative. Beautiful, high-performing digital products.',
     h1: 'Web & App Design and Development',
-    canonical: 'https://kyotocreative.com/web-app',
+    canonical: 'https://kyotocreative.com/service/web-app',
   }],
   ['/service/web-app', {
     title: 'Web & App Design and Development Agency | Kyoto Creative',
     description: 'Website design & development, product design & UX, and app design & development from Kyoto Creative. Beautiful, high-performing digital products.',
     h1: 'Web & App Design and Development',
-    canonical: 'https://kyotocreative.com/web-app',
+    canonical: 'https://kyotocreative.com/service/web-app',
   }],
   ['/website-design-development', {
     title: 'Website Design & Development Agency | Kyoto Creative',
     description: 'Conversion-focused website design and development. Fast, modern, SEO-ready sites built to grow your business by Kyoto Creative.',
     h1: 'Website Design & Development',
-    canonical: 'https://kyotocreative.com/website-design-development',
+    canonical: 'https://kyotocreative.com/service/website-design-development',
   }],
   ['/service/website-design-development', {
     title: 'Website Design & Development Agency | Kyoto Creative',
     description: 'Conversion-focused website design and development. Fast, modern, SEO-ready sites built to grow your business by Kyoto Creative.',
     h1: 'Website Design & Development',
-    canonical: 'https://kyotocreative.com/website-design-development',
+    canonical: 'https://kyotocreative.com/service/website-design-development',
   }],
   ['/product-design-ux', {
     title: 'Product Design & UX Services | Kyoto Creative',
     description: 'User-centered product design and UX that improves activation, retention and conversion. Expert UX/UI for SaaS and digital products.',
     h1: 'Product Design & UX',
-    canonical: 'https://kyotocreative.com/product-design-ux',
+    canonical: 'https://kyotocreative.com/service/product-design-ux',
   }],
   ['/service/product-design-ux', {
     title: 'Product Design & UX Services | Kyoto Creative',
     description: 'User-centered product design and UX that improves activation, retention and conversion. Expert UX/UI for SaaS and digital products.',
     h1: 'Product Design & UX',
-    canonical: 'https://kyotocreative.com/product-design-ux',
+    canonical: 'https://kyotocreative.com/service/product-design-ux',
   }],
   ['/app-design-development', {
     title: 'App Design & Development Services | Kyoto Creative',
     description: 'End-to-end app design and development for iOS, Android and web. Beautiful, scalable mobile and web apps from Kyoto Creative.',
     h1: 'App Design & Development',
-    canonical: 'https://kyotocreative.com/app-design-development',
+    canonical: 'https://kyotocreative.com/service/app-design-development',
   }],
   ['/service/app-design-development', {
     title: 'App Design & Development Services | Kyoto Creative',
     description: 'End-to-end app design and development for iOS, Android and web. Beautiful, scalable mobile and web apps from Kyoto Creative.',
     h1: 'App Design & Development',
-    canonical: 'https://kyotocreative.com/app-design-development',
+    canonical: 'https://kyotocreative.com/service/app-design-development',
   }],
   ['/ai-automations', {
     title: 'AI Automations & Intelligent Agents | Kyoto Creative',
@@ -2675,37 +2675,37 @@ const pageSEOMap = new Map([
     title: 'Intelligent Document & Data Processing | Kyoto Creative',
     description: 'AI-powered document and data processing that extracts, validates and routes information automatically. Cut manual work with Kyoto Creative.',
     h1: 'Intelligent Document & Data Processing',
-    canonical: 'https://kyotocreative.com/intelligent-document-data-processing',
+    canonical: 'https://kyotocreative.com/service/intelligent-document-data-processing',
   }],
   ['/service/intelligent-document-data-processing', {
     title: 'Intelligent Document & Data Processing | Kyoto Creative',
     description: 'AI-powered document and data processing that extracts, validates and routes information automatically. Cut manual work with Kyoto Creative.',
     h1: 'Intelligent Document & Data Processing',
-    canonical: 'https://kyotocreative.com/intelligent-document-data-processing',
+    canonical: 'https://kyotocreative.com/service/intelligent-document-data-processing',
   }],
   ['/autonomous-ai-agents-copilots', {
     title: 'Autonomous AI Agents & Copilots | Kyoto Creative',
     description: 'Build autonomous AI agents and copilots that handle complex tasks, decisions and workflows. Practical agentic AI solutions from Kyoto Creative.',
     h1: 'Autonomous AI Agents & Copilots',
-    canonical: 'https://kyotocreative.com/autonomous-ai-agents-copilots',
+    canonical: 'https://kyotocreative.com/service/autonomous-ai-agents-copilots',
   }],
   ['/service/autonomous-ai-agents-copilots', {
     title: 'Autonomous AI Agents & Copilots | Kyoto Creative',
     description: 'Build autonomous AI agents and copilots that handle complex tasks, decisions and workflows. Practical agentic AI solutions from Kyoto Creative.',
     h1: 'Autonomous AI Agents & Copilots',
-    canonical: 'https://kyotocreative.com/autonomous-ai-agents-copilots',
+    canonical: 'https://kyotocreative.com/service/autonomous-ai-agents-copilots',
   }],
   ['/workflow-orchestration-api-integration', {
     title: 'Workflow Orchestration & API Integration | Kyoto Creative',
     description: 'Seamless workflow orchestration and API integrations powered by AI. Connect systems, automate processes and scale operations with Kyoto Creative.',
     h1: 'Workflow Orchestration & API Integration',
-    canonical: 'https://kyotocreative.com/workflow-orchestration-api-integration',
+    canonical: 'https://kyotocreative.com/service/workflow-orchestration-api-integration',
   }],
   ['/service/workflow-orchestration-api-integration', {
     title: 'Workflow Orchestration & API Integration | Kyoto Creative',
     description: 'Seamless workflow orchestration and API integrations powered by AI. Connect systems, automate processes and scale operations with Kyoto Creative.',
     h1: 'Workflow Orchestration & API Integration',
-    canonical: 'https://kyotocreative.com/workflow-orchestration-api-integration',
+    canonical: 'https://kyotocreative.com/service/workflow-orchestration-api-integration',
   }],
   ['/work/88pilot', {
     title: '88Pilot AI HR Compliance Platform | Kyoto Creative Case Study',
@@ -3399,7 +3399,18 @@ function adjustJohnRuggieriQuote(content, route) {
 export async function documentResponse(request, route) {
   const routes = await readIndex('routes.json');
   route = route.replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '') || '/';
-  if (retiredServiceRoutes.has(route)) {
+  const retiredPublicRoutes = new Set([
+    '/newsletter',
+    '/brand-pulse',
+    '/brand-pulse-results',
+    '/briefing',
+    '/agency',
+    '/our-agency',
+    '/service',
+    '/insignia',
+    '/blog/10-creative-websites-to-inspire-your-next-web-design-2025-update',
+  ]);
+  if (retiredServiceRoutes.has(route) || retiredPublicRoutes.has(route)) {
     return new Response('Page not found.', { status: 404 });
   }
   const key = pageKey(route, new URL(request.url).search);
@@ -3417,9 +3428,6 @@ export async function documentResponse(request, route) {
     '/work/johnruggieri',
     '/work/seven-gate-holdings',
     '/work/hr-training-partners',
-    '/work/navarino',
-    '/work/mgn-events',
-    '/work/the-goat-agency',
   ]);
   if (route.startsWith('/work/') && !approvedWorkRoutes.has(route)) {
     return new Response('Page not found.', { status: 404 });

@@ -40,17 +40,17 @@ const config = {
     return [
       {
         source: '/service/visual-identity',
-        destination: '/brand-identity-creative',
+        destination: '/service/brand-identity-creative',
         statusCode: 301,
       },
       {
         source: '/services/apps-development',
-        destination: '/app-design-development',
+        destination: '/service/app-design-development',
         statusCode: 301,
       },
       {
         source: '/services/marketing-advertising',
-        destination: '/marketing',
+        destination: '/service/marketing',
         statusCode: 301,
       },
       {
@@ -63,6 +63,22 @@ const config = {
         destination: '/work/interactfinancial.ca',
         statusCode: 301,
       },
+      { source: '/index', destination: '/', statusCode: 301 },
+      { source: '/service/branding', destination: '/service/brand-identity-creative', statusCode: 301 },
+      { source: '/service/web-app/creative-web-design', destination: '/service/website-design-development', statusCode: 301 },
+      { source: '/marketing', destination: '/service/marketing', statusCode: 301 },
+      { source: '/brand-strategy-positioning', destination: '/service/brand-strategy-positioning', statusCode: 301 },
+      { source: '/content-campaigns-pr', destination: '/service/content-campaigns-pr', statusCode: 301 },
+      { source: '/paid-media-performance', destination: '/service/paid-media-performance', statusCode: 301 },
+      { source: '/brand-identity-creative', destination: '/service/brand-identity-creative', statusCode: 301 },
+      { source: '/web-app', destination: '/service/web-app', statusCode: 301 },
+      { source: '/website-design-development', destination: '/service/website-design-development', statusCode: 301 },
+      { source: '/product-design-ux', destination: '/service/product-design-ux', statusCode: 301 },
+      { source: '/app-design-development', destination: '/service/app-design-development', statusCode: 301 },
+      { source: '/ai-automations', destination: '/service/ai-automations', statusCode: 301 },
+      { source: '/intelligent-document-data-processing', destination: '/service/intelligent-document-data-processing', statusCode: 301 },
+      { source: '/autonomous-ai-agents-copilots', destination: '/service/autonomous-ai-agents-copilots', statusCode: 301 },
+      { source: '/workflow-orchestration-api-integration', destination: '/service/workflow-orchestration-api-integration', statusCode: 301 },
     ];
   },
   async rewrites() {
