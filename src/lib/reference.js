@@ -3124,8 +3124,11 @@ function buildPageBreadcrumbList(route, canonicalUrl) {
         position: index + 1,
         name: entry.name,
       };
+      const isLast = index === customItems.length - 1;
       if (entry.item) {
         itemObj.item = entry.item;
+      } else if (isLast) {
+        itemObj.item = canonicalUrl;
       }
       return itemObj;
     })

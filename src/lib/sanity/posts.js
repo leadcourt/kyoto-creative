@@ -402,7 +402,7 @@ export function renderSanityBlogPostHtml(templateHtml, post) {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://kyotocreative.com/' },
           { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://kyotocreative.com/blog' },
-          { '@type': 'ListItem', position: 3, name: title },
+          { '@type': 'ListItem', position: 3, name: title, item: canonicalUrl },
         ],
       },
       {
