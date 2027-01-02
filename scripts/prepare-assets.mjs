@@ -36,7 +36,8 @@ function transform(name, data) {
 const locations = new Map();
 for (const [url, filename] of Object.entries(index)) {
   const parsed = new URL(url);
-  const relative = '__assets/' + parsed.hostname + decodeURI(parsed.pathname);
+  const hostAlias = { 'kota-content.b-cdn.net': 'media', 'kota.co.uk': 'site' }[parsed.hostname] || parsed.hostname;
+  const relative = '__assets/' + hostAlias + decodeURI(parsed.pathname);
   if (relative.split('/').includes('..')) throw new Error('Invalid asset path');
   const name = path.basename(filename);
   if (!locations.has(name)) locations.set(name, []);

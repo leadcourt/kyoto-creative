@@ -4108,6 +4108,13 @@ export async function documentResponse(request, route) {
     html = renderSanityBlogPostHtml(html, sanityPost);
   }
   html = injectContextualInternalLinks(html, route);
+  html = html
+    .replaceAll('/__assets/kota-content.b-cdn.net/', '/__assets/media/')
+    .replaceAll('\\/__assets\\/kota-content.b-cdn.net\\/', '\\/__assets\\/media\\/')
+    .replaceAll('/__assets/kota.co.uk/', '/__assets/site/')
+    .replaceAll('\\/__assets\\/kota.co.uk\\/', '\\/__assets\\/site\\/')
+    .replaceAll('/blog/kota-is-cyber-essentials-certified', '/blog')
+    .replaceAll('/blog/kota-recognised-for-bold-ideas-and-big-results-on-clutchs-1000-list', '/blog');
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', Vary: 'RSC, Next-Router-State-Tree, Next-Router-Prefetch' } });
 }
 
@@ -4338,6 +4345,8 @@ function injectLatestArticlesInHtml(html, posts) {
 }
 
 export async function assetResponse(request, host, asset) {
+  const resolvedHost = { media: 'kota-content.b-cdn.net', site: 'kota.co.uk' }[host] || host;
+  host = resolvedHost;
   const hosts = new Set(['kota.co.uk', 'content.kota.co.uk', 'kota-content.b-cdn.net', 'prod.spline.design', 'unpkg.com']);
   if (!hosts.has(host)) return new Response('Unknown asset host', { status: 404 });
   const url = new URL('https://' + host + '/' + asset);
