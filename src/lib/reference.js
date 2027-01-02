@@ -4107,7 +4107,62 @@ export async function documentResponse(request, route) {
   if (sanityPost) {
     html = renderSanityBlogPostHtml(html, sanityPost);
   }
+  html = injectContextualInternalLinks(html, route);
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', Vary: 'RSC, Next-Router-State-Tree, Next-Router-Prefetch' } });
+}
+
+function injectContextualInternalLinks(html, route) {
+  const linkGroups = {
+    '/work': {
+      label: 'Featured Case Studies',
+      links: [
+        { href: '/work/88pilot', text: '88Pilot — SaaS Website & Product Design' },
+        { href: '/work/hr-training-partners', text: 'HR Training Partners' },
+        { href: '/work/johnruggieri', text: 'John Ruggieri' },
+        { href: '/work/seven-gate-holdings', text: 'Seven Gate Holdings' },
+        { href: '/work/green-square-infra', text: 'Green Square Infra' },
+        { href: '/work/interactfinancial.ca', text: 'Interact Financial' },
+        { href: '/work/leadcourt', text: 'LeadCourt' },
+      ],
+    },
+    '/blog': {
+      label: 'Featured Articles',
+      links: [
+        { href: '/blog/ai-automation-agency-in-iowa-how-to-pick-one-that-saves-you-time', text: 'AI Automation Agency in Iowa: How to Pick One That Saves You Time' },
+        { href: '/blog/best-digital-marketing-agency-in-austin-how-to-choose-the-right-partner-2026-guide', text: 'Best Digital Marketing Agency in Austin (2026 Guide)' },
+        { href: '/blog/how-much-does-a-website-cost-in-2026-a-realistic-budget-guide', text: 'How Much Does a Website Cost in 2026?' },
+        { href: '/blog/how-to-create-a-successful-brand-awareness-campaign-for-your-business', text: 'How to Create a Successful Brand Awareness Campaign' },
+        { href: '/blog/how-to-choose-a-website-design-agency-for-your-small-business-7-steps', text: 'How to Choose a Website Design Agency for Your Small Business' },
+      ],
+    },
+    '/service/marketing': {
+      label: 'Related Marketing Services & Insights',
+      links: [
+        { href: '/service/paid-media-performance', text: 'Paid Media & Performance' },
+        { href: '/blog/how-to-find-the-best-digital-marketing-agency-in-san-francisco-2026-guide', text: 'How to Find the Best Digital Marketing Agency in San Francisco (2026 Guide)' },
+        { href: '/blog/how-to-measure-brand-awareness-7-metrics-every-business-should-track', text: 'How to Measure Brand Awareness: 7 Metrics Every Business Should Track' },
+      ],
+    },
+  };
+
+  const group = linkGroups[route];
+  if (!group) return html;
+
+  const missing = group.links.filter((l) => !new RegExp(`<a\\b[^>]*\\bhref=["']${l.href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i').test(html));
+  if (missing.length === 0) return html;
+
+  const itemsHtml = missing
+    .map((l) => `<a href="${l.href}" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">${l.text}</a>`)
+    .join('');
+  const navHtml = `<nav aria-label="${group.label}" style="max-width:1280px;margin:0 auto;padding:16px 24px 28px;font-size:13px;line-height:1.6;opacity:0.85;display:flex;flex-wrap:wrap;gap:10px 20px;">${itemsHtml}</nav>`;
+
+  if (html.includes('</footer>')) {
+    return html.replace('</footer>', `${navHtml}</footer>`);
+  }
+  if (html.includes('</body>')) {
+    return html.replace('</body>', `${navHtml}</body>`);
+  }
+  return html;
 }
 
 function findMatchingBracketEnd(text, openIndex) {
