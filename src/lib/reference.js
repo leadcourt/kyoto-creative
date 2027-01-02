@@ -3162,6 +3162,9 @@ function updateYoastSchemaGraph(data, route, seo) {
   };
 
   const customBreadcrumbList = buildPageBreadcrumbList(route, canonicalPageUrl);
+  const pageBreadcrumbId = customBreadcrumbList
+    ? customBreadcrumbList['@id']
+    : (canonicalPageUrl.endsWith('/') ? canonicalPageUrl.slice(0, -1) : canonicalPageUrl) + '/#breadcrumb';
 
   for (const item of data['@graph']) {
     normalizeGraphNode(item);
@@ -3177,8 +3180,8 @@ function updateYoastSchemaGraph(data, route, seo) {
       }
       if (route === '/') {
         delete item.breadcrumb;
-      } else if (customBreadcrumbList) {
-        item.breadcrumb = { '@id': customBreadcrumbList['@id'] };
+      } else if (item.breadcrumb || customBreadcrumbList) {
+        item.breadcrumb = { '@id': pageBreadcrumbId };
       }
     }
 
@@ -3188,8 +3191,7 @@ function updateYoastSchemaGraph(data, route, seo) {
         item.itemListElement = customBreadcrumbList.itemListElement;
       } else {
         // Fallback for blog posts and other routes: ensure valid absolute URLs
-        const pageId = (canonicalPageUrl.endsWith('/') ? canonicalPageUrl.slice(0, -1) : canonicalPageUrl) + '/#breadcrumb';
-        item['@id'] = pageId;
+        item['@id'] = pageBreadcrumbId;
         if (Array.isArray(item.itemListElement)) {
           for (const element of item.itemListElement) {
             if (element['@type'] === 'ListItem') {
