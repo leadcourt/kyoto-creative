@@ -34,6 +34,8 @@ const config = {
     return [
       { source: '/__static/:asset*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/__assets/:asset*', headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, s-maxage=86400' }] },
+      { source: '/studio', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/studio/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ];
   },
   async redirects() {
@@ -43,6 +45,7 @@ const config = {
         destination: '/service/brand-identity-creative',
         statusCode: 301,
       },
+      { source: '/services', destination: '/service/web-app', statusCode: 301 },
       {
         source: '/services/apps-development',
         destination: '/service/app-design-development',

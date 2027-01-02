@@ -3,7 +3,7 @@ import { fetchPublishedBlogPosts } from './sanity/posts.js';
 const BASE_URL = 'https://kyotocreative.com';
 
 const CANONICAL_PAGES = [
-  // 7 Core pages
+  // 8 Core pages
   { url: 'https://kyotocreative.com/', changefreq: 'weekly', priority: '1.0' },
   { url: 'https://kyotocreative.com/start-your-project', changefreq: 'monthly', priority: '0.8' },
   { url: 'https://kyotocreative.com/work', changefreq: 'weekly', priority: '0.9' },
