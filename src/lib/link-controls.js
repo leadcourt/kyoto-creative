@@ -6,12 +6,6 @@ export function installLinkControls() {
     const rawHref = anchor.getAttribute('href');
     if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:')) return;
     const destination = new URL(rawHref, location.href);
-    const originalSite = destination.hostname === 'kota.co.uk';
-    if (originalSite) {
-      destination.host = location.host;
-      destination.protocol = location.protocol;
-      anchor.href = destination.href;
-    }
     if (destination.origin !== location.origin) return;
     if (destination.pathname === '/work/') {
       destination.pathname = '/work';
@@ -22,7 +16,7 @@ export function installLinkControls() {
       // route transition, which otherwise leaves its loading cover over the page.
       if (/\.zip$/i.test(destination.pathname)) anchor.download = destination.pathname.split('/').pop();
       event.stopImmediatePropagation();
-    } else if (originalSite || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || anchor.target === '_blank') {
+    } else if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || anchor.target === '_blank') {
       event.stopImmediatePropagation();
     } else if (destination.pathname !== location.pathname) {
       // Internal page route transitions must use standard browser navigation.
