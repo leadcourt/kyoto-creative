@@ -4111,8 +4111,16 @@ export async function documentResponse(request, route) {
   html = html
     .replaceAll('/__assets/kota-content.b-cdn.net/', '/__assets/media/')
     .replaceAll('\\/__assets\\/kota-content.b-cdn.net\\/', '\\/__assets\\/media\\/')
+    .replaceAll('/__assets/content.kota.co.uk/', '/__assets/media/')
+    .replaceAll('\\/__assets\\/content.kota.co.uk\\/', '\\/__assets\\/media\\/')
     .replaceAll('/__assets/kota.co.uk/', '/__assets/site/')
     .replaceAll('\\/__assets\\/kota.co.uk\\/', '\\/__assets\\/site\\/')
+    .replaceAll(',"https://x.com/kotacreative"', '')
+    .replaceAll('"https://x.com/kotacreative",', '')
+    .replaceAll('"https://x.com/kotacreative"', '')
+    .replaceAll(',\\"https://x.com/kotacreative\\"', '')
+    .replaceAll('\\"https://x.com/kotacreative\\",', '')
+    .replaceAll('\\"https://x.com/kotacreative\\"', '')
     .replaceAll('/blog/kota-is-cyber-essentials-certified', '/blog')
     .replaceAll('/blog/kota-recognised-for-bold-ideas-and-big-results-on-clutchs-1000-list', '/blog');
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', Vary: 'RSC, Next-Router-State-Tree, Next-Router-Prefetch' } });
