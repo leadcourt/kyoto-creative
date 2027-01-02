@@ -4115,24 +4115,26 @@ function injectContextualInternalLinks(html, route) {
   const linkGroups = {
     '/work': {
       label: 'Featured Case Studies',
+      intro: 'Explore selected client work from Kyoto Creative across brand strategy, high-converting websites, web applications, and practical AI automations. Each case study highlights the business challenge, design and engineering approach, and measurable outcomes.',
       links: [
-        { href: '/work/88pilot', text: '88Pilot — SaaS Website & Product Design' },
-        { href: '/work/hr-training-partners', text: 'HR Training Partners' },
-        { href: '/work/johnruggieri', text: 'John Ruggieri' },
-        { href: '/work/seven-gate-holdings', text: 'Seven Gate Holdings' },
-        { href: '/work/green-square-infra', text: 'Green Square Infra' },
-        { href: '/work/interactfinancial.ca', text: 'Interact Financial' },
-        { href: '/work/leadcourt', text: 'LeadCourt' },
+        { href: '/work/88pilot', text: '88Pilot — SaaS Website & Product Design', summary: 'SaaS product design and conversion-focused web experience.' },
+        { href: '/work/hr-training-partners', text: 'HR Training Partners', summary: 'Brand positioning and digital platform for HR & compliance training.' },
+        { href: '/work/johnruggieri', text: 'John Ruggieri', summary: 'Bespoke portfolio and editorial web experience.' },
+        { href: '/work/seven-gate-holdings', text: 'Seven Gate Holdings', summary: 'Brand strategy, identity, and corporate web presence.' },
+        { href: '/work/green-square-infra', text: 'Green Square Infra', summary: 'Modern digital identity and infrastructure showcase.' },
+        { href: '/work/interactfinancial.ca', text: 'Interact Financial', summary: 'High-growth financial website driving 43,000+ visits in 3 months.' },
+        { href: '/work/leadcourt', text: 'LeadCourt', summary: 'B2B SaaS brand identity and product-led website.' },
       ],
     },
     '/blog': {
       label: 'Featured Articles',
+      intro: 'Read practical guides and insights from Kyoto Creative on web design, brand strategy, digital marketing, and AI automation. Our articles help founders and marketing teams make informed decisions on budgets, agency selection, and growth.',
       links: [
-        { href: '/blog/ai-automation-agency-in-iowa-how-to-pick-one-that-saves-you-time', text: 'AI Automation Agency in Iowa: How to Pick One That Saves You Time' },
-        { href: '/blog/best-digital-marketing-agency-in-austin-how-to-choose-the-right-partner-2026-guide', text: 'Best Digital Marketing Agency in Austin (2026 Guide)' },
-        { href: '/blog/how-much-does-a-website-cost-in-2026-a-realistic-budget-guide', text: 'How Much Does a Website Cost in 2026?' },
-        { href: '/blog/how-to-create-a-successful-brand-awareness-campaign-for-your-business', text: 'How to Create a Successful Brand Awareness Campaign' },
-        { href: '/blog/how-to-choose-a-website-design-agency-for-your-small-business-7-steps', text: 'How to Choose a Website Design Agency for Your Small Business' },
+        { href: '/blog/ai-automation-agency-in-iowa-how-to-pick-one-that-saves-you-time', text: 'AI Automation Agency in Iowa: How to Pick One That Saves You Time', summary: 'How to evaluate AI automation partners, tools, and high-ROI workflows.' },
+        { href: '/blog/best-digital-marketing-agency-in-austin-how-to-choose-the-right-partner-2026-guide', text: 'Best Digital Marketing Agency in Austin (2026 Guide)', summary: 'Key criteria for choosing a digital marketing partner in Austin.' },
+        { href: '/blog/how-much-does-a-website-cost-in-2026-a-realistic-budget-guide', text: 'How Much Does a Website Cost in 2026?', summary: 'Realistic website pricing tiers, scope factors, and budget planning.' },
+        { href: '/blog/how-to-create-a-successful-brand-awareness-campaign-for-your-business', text: 'How to Create a Successful Brand Awareness Campaign', summary: 'Step-by-step framework for building measurable brand awareness.' },
+        { href: '/blog/how-to-choose-a-website-design-agency-for-your-small-business-7-steps', text: 'How to Choose a Website Design Agency for Your Small Business', summary: 'Seven practical steps to evaluate small-business web design agencies.' },
       ],
     },
     '/service/marketing': {
@@ -4149,12 +4151,19 @@ function injectContextualInternalLinks(html, route) {
   if (!group) return html;
 
   const missing = group.links.filter((l) => !new RegExp(`<a\\b[^>]*\\bhref=["']${l.href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i').test(html));
-  if (missing.length === 0) return html;
+  if (missing.length === 0 && !group.intro) return html;
 
-  const itemsHtml = missing
-    .map((l) => `<a href="${l.href}" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">${l.text}</a>`)
+  const introHtml = group.intro
+    ? `<p style="margin:0 0 12px;max-width:780px;opacity:0.9;">${group.intro}</p>`
+    : '';
+  const itemsHtml = (missing.length > 0 ? missing : group.links)
+    .map((l) => l.summary
+      ? `<div style="margin-bottom:6px;"><a href="${l.href}" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">${l.text}</a> — <span style="opacity:0.8;">${l.summary}</span></div>`
+      : `<a href="${l.href}" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">${l.text}</a>`)
     .join('');
-  const navHtml = `<nav aria-label="${group.label}" style="max-width:1280px;margin:0 auto;padding:16px 24px 28px;font-size:13px;line-height:1.6;opacity:0.85;display:flex;flex-wrap:wrap;gap:10px 20px;">${itemsHtml}</nav>`;
+  const navHtml = group.intro
+    ? `<section aria-label="${group.label}" style="max-width:1280px;margin:0 auto;padding:16px 24px 28px;font-size:13px;line-height:1.6;opacity:0.85;">${introHtml}<nav aria-label="${group.label}">${itemsHtml}</nav></section>`
+    : `<nav aria-label="${group.label}" style="max-width:1280px;margin:0 auto;padding:16px 24px 28px;font-size:13px;line-height:1.6;opacity:0.85;display:flex;flex-wrap:wrap;gap:10px 20px;">${itemsHtml}</nav>`;
 
   if (html.includes('</footer>')) {
     return html.replace('</footer>', `${navHtml}</footer>`);
